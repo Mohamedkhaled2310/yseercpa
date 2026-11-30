@@ -4,7 +4,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import React, { useEffect, useState } from "react"
-import { localizedHref } from "@/lib/seo"
+import { localizedHref, publicPath } from "@/lib/seo"
 import { faqItems, serviceItems } from "@/lib/content"
 import {
   ArrowLeft,
@@ -204,7 +204,14 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false)
   const [theme, setTheme] = useState<"light" | "dark">("light")
   const { language, toggleLanguage } = useLanguage()
-  const pathname = usePathname() || "/"
+  const rawPathname = usePathname() || "/"
+  const pathname = (() => {
+    try {
+      return publicPath(decodeURIComponent(rawPathname))
+    } catch {
+      return publicPath(rawPathname)
+    }
+  })()
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)")
@@ -814,7 +821,7 @@ export function ServiceGrid({ compact = false }: { compact?: boolean }) {
             <h3>{tx(language, service.title, service.titleEn)}</h3>
             <p>{tx(language, service.description, service.descriptionEn)}</p>
             <Link
-              href={`/خدماتنا#service-${service.number}`}
+              href={localizedHref(`/خدماتنا#service-${service.number}`, language)}
               aria-label={tx(language, `اكتشف خدمة ${service.title}`, `Explore ${service.titleEn}`)}
             >
               {language === "ar" ? <ArrowLeft size={19} /> : <ArrowRight size={19} />}

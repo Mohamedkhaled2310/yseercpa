@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect } from "react"
 import type { ReactNode } from "react"
-import { usePathname, useRouter } from "next/navigation"
+import { usePathname } from "next/navigation"
 import { localizedHref } from "@/lib/seo"
 
 export type Language = "ar" | "en"
@@ -16,7 +16,6 @@ export function LanguageProvider({
   initialLanguage?: Language
   children: ReactNode
 }) {
-  const router = useRouter()
   const pathname = usePathname()
   const language: Language = initialLanguage
 
@@ -30,14 +29,15 @@ export function LanguageProvider({
     document.cookie = `yseer-lang=${nextLanguage}; path=/; max-age=31536000; SameSite=Lax`
 
     // Inner pages have a different URL per language: go to the matching page
-    // (e.g. /من-نحن <-> /about). English URLs are served without the /en prefix.
+    // (e.g. /من-نحن <-> /about). Switching language swaps the root layout, so do a full
+    // page load instead of a client navigation — the router cache would otherwise keep
+    // payloads rendered for the other language.
     const target = localizedHref(pathname || "/", nextLanguage)
-    const cleanTarget = target === "/en" ? "/" : target.startsWith("/en/") ? target.slice(3) : target
-    const current = (() => { try { return decodeURIComponent(pathname || "/") } catch { return pathname || "/" } })()
-    if (cleanTarget !== "/" && cleanTarget !== current) {
-      router.push(cleanTarget + window.location.hash)
+    const current = (() => { try { return decodeURIComponent(window.location.pathname) } catch { return window.location.pathname } })()
+    if (target === current) {
+      window.location.reload()
     } else {
-      router.refresh()
+      window.location.assign(target + window.location.hash)
     }
   }
 

@@ -27,6 +27,17 @@ function languageFromPath(pathname: string): 'ar' | 'en' | null {
   return null
 }
 
+// True for anything that isn't a top-level page load: client-router RSC fetches and prefetches.
+// Next strips its own RSC headers before middleware runs, so rely on standard fetch metadata.
+function isRouterRequest(request: NextRequest): boolean {
+  const { headers } = request
+  if (request.nextUrl.searchParams.has('_rsc') || headers.has('rsc') || headers.has('next-router-prefetch')) return true
+  if (/prefetch/i.test(headers.get('purpose') ?? '') || /prefetch/i.test(headers.get('sec-purpose') ?? '')) return true
+  const dest = headers.get('sec-fetch-dest')
+  if (dest) return dest !== 'document'
+  return !(headers.get('accept') ?? '').includes('text/html')
+}
+
 function detectLanguage(request: NextRequest): 'ar' | 'en' {
   const cookieLang = request.cookies.get(LANG_COOKIE)?.value
   if (cookieLang === 'ar' || cookieLang === 'en') {
@@ -81,8 +92,9 @@ export function middleware(request: NextRequest) {
     response = NextResponse.next()
   }
 
-  // Keep the cookie in sync with the page being viewed so "/" opens in the same language
-  if (pathLang && request.cookies.get(LANG_COOKIE)?.value !== pathLang) {
+  // Keep the cookie in sync with the page being viewed so "/" opens in the same language.
+  // Only real page loads count: background RSC fetches/prefetches of nav links must not flip it.
+  if (pathLang && !isRouterRequest(request) && request.cookies.get(LANG_COOKIE)?.value !== pathLang) {
     response.cookies.set(LANG_COOKIE, pathLang, COOKIE_OPTIONS)
   }
   return response
