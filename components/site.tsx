@@ -1573,14 +1573,19 @@ export function PageHero({
           )}
         </h1>
         <p className="page-hero-desc">{description}</p>
-        <div className="breadcrumb">
-          <Link href={localizedHref("/", language)}>{tx(language, "الرئيسية", "Home")}</Link>
-          {language === "ar" ? <ArrowLeft size={14} /> : <ArrowRight size={14} />}
-          <span>{eyebrow}</span>
-        </div>
       </div>
+      {/* Breadcrumb pinned just under the header: top-left in English, top-right in Arabic */}
+      <nav className="page-hero-crumbs" aria-label={tx(language, "مسار التنقل", "Breadcrumb")}>
+        <div className="container">
+          <div className="breadcrumb">
+            <Link href={localizedHref("/", language)}>{tx(language, "الرئيسية", "Home")}</Link>
+            {language === "ar" ? <ArrowLeft size={14} /> : <ArrowRight size={14} />}
+            <span aria-current="page">{eyebrow}</span>
+          </div>
+        </div>
+      </nav>
       <div className="page-hero-orbit" aria-hidden="true">
-        {language === "ar" ? "يسير" : "yseer"}
+        {language === "ar" ? "يسير" : <span className="page-hero-orbit-wordmark" />}
       </div>
     </section>
   )

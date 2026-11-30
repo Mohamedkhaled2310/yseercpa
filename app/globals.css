@@ -3799,3 +3799,42 @@ html[dir="ltr"] .site-footer::after {
     animation: none;
   }
 }
+
+/* =========================================================
+   Page hero breadcrumb — pinned to the top under the header
+   (inline-start: top-right in Arabic, top-left in English)
+   ========================================================= */
+.page-hero-crumbs { position: absolute; top: 22px; inset-inline: 0; z-index: 2; }
+.page-hero-crumbs .breadcrumb { margin-top: 0; justify-content: flex-start; }
+html[lang="en"] .page-hero-crumbs .breadcrumb svg { rotate: none; }
+@media (max-width: 640px) { .page-hero-crumbs { top: 14px; } }
+
+/* Footer calligraphy — English outline wordmark in English mode (same style as the Arabic one) */
+html[dir="ltr"] .site-footer::after {
+  background-image: url("/brand/yseer-english-outline.webp");
+  aspect-ratio: 2426 / 556;
+}
+
+/* Services — show the complete brand mark (the old asset was clipped at the bottom) */
+.services-modern-section::after {
+  background-image: url("/yseer-mark-full.png");
+  background-repeat: no-repeat;
+  background-size: 420px auto;
+  background-position: calc(100% - 24px) 48px;
+}
+html[dir="rtl"] .services-modern-section::after { background-position: 24px 48px; }
+@media (max-width: 640px) {
+  .services-modern-section::after { background-size: 220px auto; background-position: calc(100% - 12px) 24px; }
+  html[dir="rtl"] .services-modern-section::after { background-position: 12px 24px; }
+}
+
+/* Page-hero watermark — English uses the official YSEER wordmark, tinted with the
+   same colour as the Arabic "يسير" text (currentColor follows each theme's rule) */
+.page-hero-orbit-wordmark {
+  display: block;
+  width: 72%;
+  aspect-ratio: 1153 / 218;
+  background-color: currentColor;
+  -webkit-mask: url("/yseer-english-script.png") no-repeat center / contain;
+          mask: url("/yseer-english-script.png") no-repeat center / contain;
+}
