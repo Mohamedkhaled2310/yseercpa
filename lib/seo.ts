@@ -161,12 +161,23 @@ export function localizedHref(href: string, language: SiteLanguage) {
     decodedPathname = decodeURIComponent(pathname)
   } catch {}
 
+  if (decodedPathname.length > 1 && decodedPathname.endsWith('/')) decodedPathname = decodedPathname.slice(0, -1)
+
+  // Accept Arabic paths, internal English paths (/en/about) and the clean public English paths (/about)
   const route = (Object.keys(SEO_PAGES) as SeoPageKey[]).find((key) => {
     const paths = SEO_PAGES[key].paths
-    return paths.ar === decodedPathname || paths.en === decodedPathname
+    return paths.ar === decodedPathname || paths.en === decodedPathname || publicPath(paths.en) === decodedPathname
   })
 
-  return route ? `${SEO_PAGES[route].paths[language]}${hash}` : href
+  if (!route) return href
+  const target = SEO_PAGES[route].paths[language]
+  return `${language === 'en' ? publicPath(target) : target}${hash}`
+}
+
+/** English pages are served without the /en prefix (middleware rewrites them internally). */
+export function publicPath(path: string) {
+  if (path === '/en') return '/'
+  return path.startsWith('/en/') ? path.slice(3) : path
 }
 
 export function metadataForPage(page: SeoPageKey, language: SiteLanguage): Metadata {
