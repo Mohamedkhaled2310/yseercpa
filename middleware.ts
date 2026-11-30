@@ -1,7 +1,31 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
+import { SEO_PAGES } from './lib/seo'
 
 const LANG_COOKIE = 'yseer-lang'
+
+const COOKIE_OPTIONS = { path: '/', maxAge: 31536000, sameSite: 'lax' } as const
+
+// Inner pages have a different URL per language, so the URL itself decides the language:
+// Arabic slugs (/من-نحن) always serve Arabic, English slugs (/about) always serve English.
+// Only "/" is shared and falls back to the cookie / Accept-Language.
+const ARABIC_PATHS = new Set<string>()
+const ENGLISH_PATHS = new Set<string>()
+for (const { paths } of Object.values(SEO_PAGES)) {
+  if (paths.ar !== '/') ARABIC_PATHS.add(paths.ar)
+  if (paths.en !== '/en') ENGLISH_PATHS.add(paths.en.slice(3))
+}
+
+function languageFromPath(pathname: string): 'ar' | 'en' | null {
+  let decoded = pathname
+  try {
+    decoded = decodeURIComponent(pathname)
+  } catch {}
+  if (decoded.length > 1 && decoded.endsWith('/')) decoded = decoded.slice(0, -1)
+  if (ARABIC_PATHS.has(decoded)) return 'ar'
+  if (ENGLISH_PATHS.has(decoded)) return 'en'
+  return null
+}
 
 function detectLanguage(request: NextRequest): 'ar' | 'en' {
   const cookieLang = request.cookies.get(LANG_COOKIE)?.value
@@ -41,18 +65,27 @@ export function middleware(request: NextRequest) {
     const url = request.nextUrl.clone()
     url.pathname = cleanPath
     const response = NextResponse.redirect(url)
-    response.cookies.set(LANG_COOKIE, 'en', { path: '/', maxAge: 31536000, sameSite: 'lax' })
+    response.cookies.set(LANG_COOKIE, 'en', COOKIE_OPTIONS)
     return response
   }
 
-  const lang = detectLanguage(request)
+  const pathLang = languageFromPath(pathname)
+  const lang = pathLang ?? detectLanguage(request)
+
+  let response: NextResponse
   if (lang === 'en') {
     const url = request.nextUrl.clone()
     url.pathname = pathname === '/' ? '/en' : `/en${pathname}`
-    return NextResponse.rewrite(url)
+    response = NextResponse.rewrite(url)
+  } else {
+    response = NextResponse.next()
   }
 
-  return NextResponse.next()
+  // Keep the cookie in sync with the page being viewed so "/" opens in the same language
+  if (pathLang && request.cookies.get(LANG_COOKIE)?.value !== pathLang) {
+    response.cookies.set(LANG_COOKIE, pathLang, COOKIE_OPTIONS)
+  }
+  return response
 }
 
 export const config = {

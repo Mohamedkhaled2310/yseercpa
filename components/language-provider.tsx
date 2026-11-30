@@ -2,7 +2,8 @@
 
 import { createContext, useContext, useEffect } from "react"
 import type { ReactNode } from "react"
-import { useRouter } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
+import { localizedHref } from "@/lib/seo"
 
 export type Language = "ar" | "en"
 
@@ -16,6 +17,7 @@ export function LanguageProvider({
   children: ReactNode
 }) {
   const router = useRouter()
+  const pathname = usePathname()
   const language: Language = initialLanguage
 
   useEffect(() => {
@@ -26,7 +28,17 @@ export function LanguageProvider({
   function toggleLanguage() {
     const nextLanguage: Language = language === "ar" ? "en" : "ar"
     document.cookie = `yseer-lang=${nextLanguage}; path=/; max-age=31536000; SameSite=Lax`
-    router.refresh()
+
+    // Inner pages have a different URL per language: go to the matching page
+    // (e.g. /من-نحن <-> /about). English URLs are served without the /en prefix.
+    const target = localizedHref(pathname || "/", nextLanguage)
+    const cleanTarget = target === "/en" ? "/" : target.startsWith("/en/") ? target.slice(3) : target
+    const current = (() => { try { return decodeURIComponent(pathname || "/") } catch { return pathname || "/" } })()
+    if (cleanTarget !== "/" && cleanTarget !== current) {
+      router.push(cleanTarget + window.location.hash)
+    } else {
+      router.refresh()
+    }
   }
 
   return <LanguageContext.Provider value={{ language, toggleLanguage }}>{children}</LanguageContext.Provider>
