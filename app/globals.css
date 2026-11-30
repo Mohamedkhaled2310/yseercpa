@@ -3427,6 +3427,9 @@ html[dir="ltr"] .site-footer::after { left: auto; right: -110px; }
 .site-footer .footer-links, .site-footer .footer-contact, .site-footer .footer-hours { gap: 8px; }
 .site-footer .footer-brand > p { margin-top: 12px; }
 .site-footer .footer-bottom { margin-top: 26px; padding-top: 14px; }
+.footer-credit { display: inline-flex; align-items: center; gap: 5px; }
+.footer-credit strong { color: rgba(255, 255, 255, 0.85); font-weight: 700; }
+.footer-credit-heart { color: #e25563; flex-shrink: 0; }
 .site-footer .footer-hours .footer-contact-cta,
 .site-footer .footer-contact-cta { margin-top: 8px !important; padding: 9px 18px !important; }
 @media (max-width: 640px) {

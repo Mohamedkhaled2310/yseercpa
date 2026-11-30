@@ -20,6 +20,7 @@ import {
   FileText,
   Gem,
   Handshake,
+  Heart,
   LineChart,
   Mail,
   MapPin,
@@ -1379,6 +1380,10 @@ export function SiteFooter() {
             )}
           </span>
           <span>{tx(language, "نصنع وضوحًا ماليًا يدوم.", "Building lasting financial clarity.")}</span>
+          <span className="footer-credit" dir="ltr">
+            Developed with <Heart size={12} className="footer-credit-heart" fill="currentColor" aria-label="love" /> by{" "}
+            <strong>Devaura Tech</strong>
+          </span>
         </div>
       </div>
     </footer>
