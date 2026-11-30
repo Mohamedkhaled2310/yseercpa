@@ -1,10 +1,12 @@
 "use client"
 
+import Image from "next/image"
 import Link from "next/link"
 import { ArrowLeft, Check, FileCheck2, Sparkles, Users } from "lucide-react"
 import {
   AboutSection,
   AccreditationStrip,
+  BrandPromiseSection,
   ContactForm,
   ContactSection,
   FaqSection,
@@ -43,13 +45,17 @@ export function InnerPageContent({ slug }: { slug: string }) {
       <>
         <PageHero
           eyebrow={t("عن يسير", "About Yseer")}
-          title={t("نؤمن أن الوضوح يصنع فرقًا.", "We believe clarity makes a difference.")}
+          title={t("نؤمن أن الوضوح", "We believe clarity")}
+          titleAccent={t("يصنع فرقًا.", "makes a difference.")}
           description={t(
             "يسير للاستشارات المهنية شريكك لبناء منظومة مالية أكثر كفاءة وموثوقية.",
             "Yseer Professional Consulting is your partner in building a more efficient and reliable financial function."
           )}
+          image="/brand/meeting-women.jpg"
+          imagePosition="center 30%"
         />
         <AboutSection />
+        <BrandPromiseSection />
         <StandardsSection />
         <AccreditationStrip />
         <WhySection />
@@ -62,11 +68,14 @@ export function InnerPageContent({ slug }: { slug: string }) {
       <>
         <PageHero
           eyebrow={t("خدماتنا", "Our services")}
-          title={t("خبرة مالية لكل مرحلة.", "Financial expertise for every stage.")}
+          title={t("خبرة مالية", "Financial expertise")}
+          titleAccent={t("لكل مرحلة.", "for every stage.")}
           description={t(
             "حلول عملية وواضحة تساعد منشأتك على بناء أساس مالي متين والنمو بثقة.",
             "Clear, practical solutions to build a strong financial foundation and grow with confidence."
           )}
+          image="/brand/team-laptops.jpg"
+          imagePosition="center 45%"
         />
         <ServicesSection />
         <FaqSection />
@@ -92,11 +101,14 @@ export function InnerPageContent({ slug }: { slug: string }) {
       <>
         <PageHero
           eyebrow={t("شركاؤنا", "Our partners")}
-          title={t("الثقة تُبنى معًا.", "Trust is built together.")}
+          title={t("الثقة", "Trust is")}
+          titleAccent={t("تُبنى معًا.", "built together.")}
           description={t(
             "نؤمن بالشراكات المهنية القائمة على الوضوح والالتزام وتحقيق أثر يدوم.",
             "We believe in professional partnerships built on clarity, commitment and lasting impact."
           )}
+          image="/brand/handshake-office.jpg"
+          imagePosition="center 18%"
         />
         <PartnersSection />
         <section className="inner-section">
@@ -166,11 +178,14 @@ export function InnerPageContent({ slug }: { slug: string }) {
       <>
         <PageHero
           eyebrow={t("التوظيف", "Careers")}
-          title={t("مسيرتك المهنية تبدأ من هنا.", "Your career starts here.")}
+          title={t("مسيرتك المهنية", "Your career")}
+          titleAccent={t("تبدأ من هنا.", "starts here.")}
           description={t(
             "نبحث عن كفاءات طموحة تسهم في تطوير مستقبل المحاسبة والاستشارات.",
             "We’re looking for ambitious professionals ready to shape the future of accounting and consulting."
           )}
+          image="/brand/contract-signing.jpg"
+          imagePosition="center 60%"
         />
         <section className="inner-section">
           <div className="container career-grid">
@@ -196,6 +211,17 @@ export function InnerPageContent({ slug }: { slug: string }) {
                   <Check /> {t("عمل يصنع قيمة حقيقية", "Work that creates real value")}
                 </span>
               </div>
+              <div className="career-photos">
+                <div className="career-photo career-photo--main">
+                  <Image src="/brand/team-office.jpg" alt={t("فريق يسير في بيئة العمل", "The Yseer team at work")} fill quality={85} sizes="(max-width: 820px) 100vw, 40vw" />
+                </div>
+                <div className="career-photo">
+                  <Image src="/brand/meeting-women.jpg" alt={t("اجتماع عمل في يسير", "A working session at Yseer")} fill sizes="(max-width: 820px) 50vw, 20vw" />
+                </div>
+                <div className="career-photo">
+                  <Image src="/brand/consultant-desk.jpg" alt={t("مستشار يعمل على مكتبه", "A consultant at his desk")} fill sizes="(max-width: 820px) 50vw, 20vw" />
+                </div>
+              </div>
             </div>
             <div className="contact-form-wrap">
               <div className="form-heading">
@@ -219,12 +245,15 @@ export function InnerPageContent({ slug }: { slug: string }) {
     <>
       <PageHero
         eyebrow={t("تواصل معنا", "Contact us")}
-        title={t("خلّنا نوضح الصورة سوا.", "Let’s bring clarity to your next step.")}
+        title={t("خلّنا نوضح", "Let’s bring clarity")}
+          titleAccent={t("الصورة سوا.", "to your next step.")}
         description={t(
           "شاركنا احتياجك، ونساعدك في تحديد الخطوة المناسبة لمنشأتك.",
           "Tell us what your business needs. We’ll help you identify the right next step."
         )}
-      />
+        image="/brand/office-lounge.jpg"
+          imagePosition="center 60%"
+        />
       <ContactSection />
     </>
   )

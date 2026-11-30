@@ -2,17 +2,21 @@
 
 import { createContext, useContext, useEffect } from "react"
 import type { ReactNode } from "react"
-import { usePathname, useRouter } from "next/navigation"
-import { localizedHref } from "@/lib/seo"
+import { useRouter } from "next/navigation"
 
 export type Language = "ar" | "en"
 
 const LanguageContext = createContext<{ language: Language; toggleLanguage: () => void } | null>(null)
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const pathname = usePathname() || "/"
+export function LanguageProvider({
+  initialLanguage = "ar",
+  children,
+}: {
+  initialLanguage?: Language
+  children: ReactNode
+}) {
   const router = useRouter()
-  const language: Language = pathname === "/en" || pathname.startsWith("/en/") ? "en" : "ar"
+  const language: Language = initialLanguage
 
   useEffect(() => {
     document.documentElement.lang = language
@@ -20,9 +24,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, [language])
 
   function toggleLanguage() {
-    const nextLanguage = language === "ar" ? "en" : "ar"
-    const hash = window.location.hash
-    router.push(`${localizedHref(pathname, nextLanguage)}${hash}`)
+    const nextLanguage: Language = language === "ar" ? "en" : "ar"
+    document.cookie = `yseer-lang=${nextLanguage}; path=/; max-age=31536000; SameSite=Lax`
+    router.refresh()
   }
 
   return <LanguageContext.Provider value={{ language, toggleLanguage }}>{children}</LanguageContext.Provider>

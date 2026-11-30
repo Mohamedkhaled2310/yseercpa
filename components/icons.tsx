@@ -1,5 +1,4 @@
 import React from "react"
-import Image from "next/image"
 
 interface IconProps extends React.SVGProps<SVGSVGElement> {
   size?: number
@@ -228,7 +227,7 @@ export function IconAdminSupport({ size = 32, className = "", ...props }: IconPr
   )
 }
 
-// Stats strip icons from Screenshot 1:
+// Stats strip icons:
 export function IconStatsReports({ size = 26, className = "" }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
@@ -293,24 +292,6 @@ export function IconStatsDevelopment({ size = 26, className = "" }: IconProps) {
     </svg>
   )
 }
-
-// Brand graphic: Authentic Yseer Interlocking Diamonds Emblem
-export function YseerEmblemGraphic({ className = "" }: { className?: string }) {
-  return (
-    <div className={`yseer-emblem-wrap ${className}`}>
-      <div className="hero-emblem-backdrop-glow" aria-hidden="true" />
-      <Image
-        src="/yseer-mark.png"
-        alt="شعار يسير للاستشارات المهنية"
-        width={440}
-        height={314}
-        priority
-        className="hero-emblem-img"
-      />
-    </div>
-  )
-}
-
 
 // Partner Logo 1: LAMSH NORAH
 export function LogoLamshNorah({ className = "", language = "ar" }: { className?: string; language?: "ar" | "en" }) {
@@ -412,38 +393,6 @@ export function LogoAlSarh({ className = "", language = "ar" }: { className?: st
       <span className="partner-logo-label">
         {language === "en" ? "Al Sarh Trading Est." : "مؤسسة الصرح للتجارة"}
       </span>
-    </div>
-  )
-}
-
-// Saudi profile silhouette with aura for About section (Screenshot 1)
-export function SaudiProfileGraphic({ className = "" }: { className?: string }) {
-  return (
-    <div className={`relative overflow-hidden ${className}`}>
-      <svg viewBox="0 0 320 380" fill="none" className="w-full h-full object-cover">
-        <defs>
-          <radialGradient id="glowCircle" cx="45%" cy="40%" r="55%">
-            <stop offset="0%" stopColor="#2dd4bf" stopOpacity="0.45" />
-            <stop offset="60%" stopColor="#00b7a6" stopOpacity="0.15" />
-            <stop offset="100%" stopColor="#023632" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-
-        {/* Teal aura sphere */}
-        <circle cx="140" cy="180" r="130" fill="url(#glowCircle)" />
-        <circle cx="140" cy="180" r="100" stroke="#00b7a6" strokeWidth="1" strokeOpacity="0.3" strokeDasharray="6 6" />
-
-        {/* Silhouette of man in ghutra / shemagh */}
-        <g fill="#183b39" fillOpacity="0.85">
-          {/* Ghutra drape & agal top */}
-          <path d="M125 105 c10-15 35-25 65-15 c25 8 45 30 55 60 c10 30 15 80 15 140 c0 30-10 60-25 80 L90 370 c0-40 5-80 15-120 c-5-15-10-30-5-50 c5-20 15-40 25-55 Z" />
-          {/* Agal rings */}
-          <path d="M135 115 c20-8 55-8 75 0" stroke="#000" strokeWidth="7" strokeLinecap="round" />
-          <path d="M137 125 c18-7 50-7 70 0" stroke="#000" strokeWidth="6" strokeLinecap="round" />
-          {/* Face profile outline */}
-          <path d="M130 145 c-5 12-7 22-12 28 c-3 4-8 6-9 10 c-1 4 2 8 6 9 c3 1 7 2 8 5 c2 7-1 14 3 19 c4 5 11 6 16 8 c20 8 30 25 35 50" stroke="#00b7a6" strokeWidth="1.5" strokeOpacity="0.4" />
-        </g>
-      </svg>
     </div>
   )
 }

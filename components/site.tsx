@@ -5,6 +5,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import React, { useEffect, useState } from "react"
 import { localizedHref } from "@/lib/seo"
+import { faqItems, serviceItems } from "@/lib/content"
 import {
   ArrowLeft,
   ArrowRight,
@@ -17,12 +18,16 @@ import {
   Clock3,
   FileCheck2,
   FileText,
+  Gem,
+  Handshake,
+  LineChart,
   Mail,
   MapPin,
   Menu,
   MessageCircle,
   Moon,
   Phone,
+  Scale,
   ShieldCheck,
   Sparkles,
   Sun,
@@ -45,14 +50,12 @@ import {
   IconStatsVisits,
   IconStatsDecisions,
   IconStatsDevelopment,
-  YseerEmblemGraphic,
   LogoLamshNorah,
   LogoAlTabtabaei,
   LogoAfaq,
   LogoAlRoaya,
   LogoTamkeen,
   LogoAlSarh,
-  SaudiProfileGraphic,
   OfficialWhatsAppIcon,
 } from "@/components/icons"
 
@@ -122,91 +125,12 @@ function navigateToHomeSection(event: React.MouseEvent<HTMLAnchorElement>, href:
   target.scrollIntoView({ behavior: "smooth", block: "start" })
 }
 
-// Exactly 8 services from Screenshot 3 with exact text
-export const services = [
-  {
-    number: "01",
-    title: "التأسيس المالي",
-    titleEn: "Financial Setup",
-    description:
-      "بناء الأنظمة المحاسبية وتأسيس شجرة الحسابات وبناء الإجراءات المالية للمنشأة وتدريب الموظفين على العمل عليها.",
-    descriptionEn:
-      "Building accounting systems, designing the chart of accounts, establishing financial procedures, and training staff on their execution.",
-    icon: IconFinancialSetup,
-  },
-  {
-    number: "02",
-    title: "الزكاة والضريبة",
-    titleEn: "Zakat & Tax",
-    description:
-      "التسجيل وإلغاء التسجيل في هيئة الزكاة والضريبة والجمارك والعمل على إغلاق ورفع الإقرارات الضريبية لكل ربع مالي حسب معايير هيئة الزكاة والدخل، وتقديم الاعتراضات والمتابعة في النزاعات الزكوية والضريبية.",
-    descriptionEn:
-      "Registration and deregistration with ZATCA, filing quarterly returns according to standards, handling objections, and following up on Zakat and tax disputes.",
-    icon: IconZakatTax,
-  },
-  {
-    number: "03",
-    title: "مسك دفاتر",
-    titleEn: "Bookkeeping",
-    description:
-      "تسجيل القيود اليومية وأرشفة المستندات المالية ورقياً وإلكترونياً لدى المنشأة على النظام المالي المحدد.",
-    descriptionEn:
-      "Daily journal entries and organized physical and electronic archiving of financial records on your specified accounting system.",
-    icon: IconBookkeeping,
-  },
-  {
-    number: "04",
-    title: "المراجعة والتدقيق",
-    titleEn: "Audit & Assurance",
-    description:
-      "التدقيق والمراجعة لمهام مالية لفترة سابقة وإصدار تقرير محاسبي مفصل لتحليل البيانات واتخاذ القرارات.",
-    descriptionEn:
-      "Auditing and reviewing financial tasks for past periods, issuing detailed accounting reports to analyze data and guide decisions.",
-    icon: IconAuditAssurance,
-  },
-  {
-    number: "05",
-    title: "التحليل المالي",
-    titleEn: "Financial Analysis",
-    description:
-      "في هذه الخدمة يتم معالجة البيانات المالية للمنشأة بهدف حصولها على معلومات تساعدها في اتخاذ القرارات وتقييم الأداء في الماضي والحاضر والتنبؤ فيما ستكون عليه بالمستقبل.",
-    descriptionEn:
-      "Processing financial data to extract actionable intelligence that aids decision-making, evaluates past and present performance, and forecasts future outcomes.",
-    icon: IconFinancialAnalysis,
-  },
-  {
-    number: "06",
-    title: "الإشراف المحاسبي",
-    titleEn: "Accounting Supervision",
-    description:
-      "في هذه الخدمة نقوم بالإشراف على المحاسبين الخاصين بالمنشأة ومتابعة أعمالهم وسيرها بالشكل الصحيح لتقديم التقارير خالية من الأخطاء.",
-    descriptionEn:
-      "Supervising the company's in-house accountants, overseeing their workflow to ensure proper execution and error-free reporting.",
-    icon: IconAccountingSupervision,
-  },
-  {
-    number: "07",
-    title: "الحوكمة",
-    titleEn: "Governance",
-    description:
-      "تقدم خدمات الحوكمة لبناء أنظمة داخلية فعالة تضمن الشفافية، وضبط الصلاحيات، وتقليل المخاطر التشغيلية. نساعدك في تصميم السياسات والإجراءات الهيكل التنظيمي، وضوابط الامتثال لتأسيس كيان منظم ومستدام.",
-    descriptionEn:
-      "Governance services to establish internal controls ensuring transparency, defining authority, and mitigating operational risks. We help design organizational structures, policies, and compliance controls.",
-    icon: IconGovernance,
-  },
-  {
-    number: "08",
-    title: "الدعم الإداري",
-    titleEn: "Administrative Support",
-    description:
-      "تقدم خدمات الحوكمة لبناء أنظمة داخلية فعالة تضمن الشفافية، وضبط الصلاحيات، وتقليل المخاطر التشغيلية. نساعدك في تصميم السياسات والإجراءات الهيكل التنظيمي، وضوابط الامتثال لتأسيس كيان منظم ومستدام.",
-    descriptionEn:
-      "Streamlining administrative functions and building clear operational procedures that support business growth, team productivity, and sustainable organization.",
-    icon: IconAdminSupport,
-  },
-]
+// Services (text lives in lib/content.ts; icons are mapped here by index)
+const serviceIcons = [IconFinancialSetup, IconZakatTax, IconBookkeeping, IconAuditAssurance, IconFinancialAnalysis, IconAccountingSupervision, IconGovernance, IconAdminSupport]
 
-// Stats strip items from Screenshot 1
+export const services = serviceItems.map((service, index) => ({ ...service, icon: serviceIcons[index] }))
+
+// Stats strip items
 export const statsData = [
   { number: "200+", labelAr: "تقارير مهنية", labelEn: "Professional Reports", icon: IconStatsReports },
   { number: "100+", labelAr: "عميل وشريك", labelEn: "Clients & Partners", icon: IconStatsClients },
@@ -216,15 +140,15 @@ export const statsData = [
   { number: "500+", labelAr: "توصيات تطوير", labelEn: "Improvement Recommendations", icon: IconStatsDevelopment },
 ]
 
-// Standards from Screenshots 1 & 3
+// Standards
 export const standardsData = [
   { num: "01", textAr: "نلتزم بأعلى معايير الاستقلالية المهنية", textEn: "Upholding the highest standards of professional independence" },
   { num: "02", textAr: "نحافظ على الحياد والموضوعية في كل تقرير", textEn: "Maintaining impartiality and objectivity in every report" },
   { num: "03", textAr: "نحرص على النزاهة والدقة في جميع البيانات", textEn: "Ensuring integrity and precision in all data and records" },
-  { num: "4", textAr: "نسعى لتحقيق قيمة مستدامة لعملائنا", textEn: "Striving to deliver sustainable, long-term value for our clients" },
-  { num: "5", textAr: "نركز على تحقيق أعلى معايير جودة الأداء", textEn: "Focusing on the highest benchmarks of performance quality" },
-  { num: "6", textAr: "نعمل على تطوير القدرات المهنية بشكل مستمر", textEn: "Continuously advancing our professional expertise and capabilities" },
-  { num: "7", textAr: "نبني علاقات طويلة الأمد قائمة على الثقة", textEn: "Building long-term relationships grounded in mutual trust" },
+  { num: "04", textAr: "نسعى لتحقيق قيمة مستدامة لعملائنا", textEn: "Striving to deliver sustainable, long-term value for our clients" },
+  { num: "05", textAr: "نركز على تحقيق أعلى معايير جودة الأداء", textEn: "Focusing on the highest benchmarks of performance quality" },
+  { num: "06", textAr: "نعمل على تطوير القدرات المهنية بشكل مستمر", textEn: "Continuously advancing our professional expertise and capabilities" },
+  { num: "07", textAr: "نبني علاقات طويلة الأمد قائمة على الثقة", textEn: "Building long-term relationships grounded in mutual trust" },
 ]
 
 // Brand Logo that switches dynamically between Arabic and English
@@ -238,7 +162,7 @@ export function BrandLogo({ language, isFooter = false }: { language: "ar" | "en
           alt="يسير للاستشارات المهنية"
           width={105}
           height={40}
-          priority
+          priority={!isFooter}
         />
         <Image
           className="brand-english-symbol"
@@ -246,7 +170,7 @@ export function BrandLogo({ language, isFooter = false }: { language: "ar" | "en
           alt="شعار يسير"
           width={38}
           height={34}
-          priority
+          priority={!isFooter}
         />
       </span>
     )
@@ -255,20 +179,20 @@ export function BrandLogo({ language, isFooter = false }: { language: "ar" | "en
   return (
     <span className={`brand-english-lockup ${isFooter ? "brand-english-footer" : ""}`} dir="ltr">
       <Image
-        className="brand-english-script"
-        src="/yseer-english-script.png"
-        alt="YSEER Professional Consulting"
-        width={108}
-        height={22}
-        priority
-      />
-      <Image
         className="brand-english-symbol"
         src="/yseer-mark.png"
         alt="Yseer Emblem"
         width={38}
         height={34}
-        priority
+        priority={!isFooter}
+      />
+      <Image
+        className="brand-english-script"
+        src="/yseer-english-script.png"
+        alt="YSEER Professional Consulting"
+        width={108}
+        height={22}
+        priority={!isFooter}
       />
     </span>
   )
@@ -282,16 +206,29 @@ export function SiteHeader() {
   const pathname = usePathname() || "/"
 
   useEffect(() => {
-    const isDark = window.matchMedia("(prefers-color-scheme: dark)").matches
-    const saved = localStorage.getItem("yseer-theme") as "light" | "dark" | null
-    const initial = saved || (isDark ? "dark" : "light")
-    document.documentElement.dataset.theme = initial
-    if (initial === "dark") {
-      document.documentElement.classList.add("dark")
-    } else {
-      document.documentElement.classList.remove("dark")
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)")
+
+    const applyTheme = (nextTheme: "light" | "dark") => {
+      document.documentElement.dataset.theme = nextTheme
+      if (nextTheme === "dark") {
+        document.documentElement.classList.add("dark")
+      } else {
+        document.documentElement.classList.remove("dark")
+      }
+      setTheme(nextTheme)
     }
-    setTheme(initial)
+
+    const saved = localStorage.getItem("yseer-theme") as "light" | "dark" | null
+    applyTheme(saved || (mediaQuery.matches ? "dark" : "light"))
+
+    const handleSystemChange = (e: MediaQueryListEvent) => {
+      if (!localStorage.getItem("yseer-theme")) {
+        applyTheme(e.matches ? "dark" : "light")
+      }
+    }
+
+    mediaQuery.addEventListener("change", handleSystemChange)
+    return () => mediaQuery.removeEventListener("change", handleSystemChange)
   }, [])
 
   function toggleTheme() {
@@ -322,7 +259,7 @@ export function SiteHeader() {
           className={open ? "main-nav is-open" : "main-nav"}
           aria-label={tx(language, "القائمة الرئيسية", "Main navigation")}
         >
-          {navItems.map((item) => {
+          {navItems.filter((item) => item.href !== "/تواصل-معنا").map((item) => {
             const targetHref = localizedHref(item.href, language)
             const isHome = item.href === "/"
             const isActive = isHome
@@ -376,6 +313,15 @@ export function SiteHeader() {
             {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
           </button>
 
+          <Link
+            className="header-cta"
+            href={localizedHref("/تواصل-معنا", language)}
+            onClick={(event) => navigateToHomeSection(event, localizedHref("/تواصل-معنا", language))}
+          >
+            <Phone size={15} />
+            <span>{tx(language, "تواصل معنا", "Contact Us")}</span>
+          </Link>
+
           <button
             className="menu-toggle"
             aria-label={tx(language, open ? "إغلاق القائمة" : "فتح القائمة", open ? "Close menu" : "Open menu")}
@@ -390,15 +336,30 @@ export function SiteHeader() {
   )
 }
 
-// Hero Section matching Screenshot 1
+// Hero Section
 export function HeroSection() {
   const { language } = useLanguage()
   const isAr = language === "ar"
 
   return (
     <section className="hero-modern" id="home">
+      <div className="hero-bg" aria-hidden="true">
+        <Image
+          src="/brand/hero-finance.jpg"
+          quality={85}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="hero-bg-img"
+        />
+        <div className="hero-bg-overlay" />
+      </div>
       <div className="container hero-grid-wrap">
         <div className="hero-text-side">
+          <span className="hero-tagline">
+            {tx(language, "يسير.. ييسّرها من أولها", "Yseer… Making it easy from the start")}
+          </span>
           <h1 className="hero-title-main">
             {tx(language, "نجاح أعمالك", "Your Business Success")}{" "}
             <span className="hero-title-second-line block">
@@ -444,10 +405,6 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Hero Visual: Animated Interlocking Teal Diamond Emblem */}
-        <div className="hero-visual-side">
-          <YseerEmblemGraphic />
-        </div>
       </div>
     </section>
   )
@@ -506,7 +463,7 @@ function AnimatedNumber({ value }: { value: string }) {
   )
 }
 
-// Stats Strip matching Screenshot 1 with animated counters
+// Stats Strip with animated counters
 export function StatsStrip() {
   const { language } = useLanguage()
 
@@ -518,14 +475,16 @@ export function StatsStrip() {
           return (
             <div key={stat.labelAr} className="stat-card">
               <div className="stat-icon-wrap">
-                <Icon size={24} />
+                <Icon size={26} />
               </div>
-              <strong className="stat-number" dir="ltr">
-                <AnimatedNumber value={stat.number} />
-              </strong>
-              <span className="stat-label">
-                {tx(language, stat.labelAr, stat.labelEn)}
-              </span>
+              <div className="stat-text">
+                <strong className="stat-number" dir="ltr">
+                  <AnimatedNumber value={stat.number} />
+                </strong>
+                <span className="stat-label">
+                  {tx(language, stat.labelAr, stat.labelEn)}
+                </span>
+              </div>
             </div>
           )
         })}
@@ -627,13 +586,17 @@ export function AccreditationStrip() {
   )
 }
 
-// About Section matching Screenshot 1
+// About Section
 export function AboutSection() {
   const { language } = useLanguage()
   const isAr = language === "ar"
 
   return (
     <section className="about-modern" id="about">
+      <div className="about-bg" aria-hidden="true">
+        <Image src="/brand/team-laptops.jpg" alt="" fill sizes="100vw" quality={85} className="about-bg-img" />
+        <div className="about-bg-overlay" />
+      </div>
       <div className="container">
         <div className="about-top-heading">
           <h2 className="section-title-clean">{tx(language, "عن يسير", "About Yseer")}</h2>
@@ -689,42 +652,87 @@ export function AboutSection() {
                   )}
                 </p>
               </div>
-            </div>
-          </div>
 
-          {/* Visual with professional Saudi consultant photo and Arabic calligraphy watermark */}
-          <div className="about-visual-column">
-            <div className="about-calligraphy-watermark" aria-hidden="true">
-              يسير
-            </div>
-            <div className="about-photo-wrapper">
-              <div className="about-photo-glow" />
-              <div className="about-photo-frame">
-                <Image
-                  src="/about-consultant.png"
-                  alt={tx(language, "مستشار مالي سعودي في يسير للاستشارات المهنية", "Saudi Financial Consultant at Yseer")}
-                  width={540}
-                  height={640}
-                  className="about-consultant-img"
-                  priority
-                />
-                <div className="about-photo-badge">
-                  <span className="badge-pulse-dot" />
-                  <div>
-                    <strong>{tx(language, "خبرة مهنية معتمدة", "Certified Expertise")}</strong>
-                    <small>{tx(language, "استشارات مالية وحلول محاسبية", "Financial Advisory & Accounting Solutions")}</small>
-                  </div>
+              {/* Values (from the brand guideline) */}
+              <div className="vision-mission-card">
+                <div className="card-header-badge">
+                  <span className="vm-icon-circle">
+                    <Gem size={20} />
+                  </span>
+                  <h3>{tx(language, "قيمنا", "Our Values")}</h3>
                 </div>
+                <p>
+                  {tx(
+                    language,
+                    "نلتزم بالاستقلالية المهنية والموضوعية في التقييم والنزاهة في التنفيذ والسرية التامة للمعلومات، مع تركيز مستمر على جودة الأداء والتطوير المهني وبناء علاقات طويلة الأمد قائمة على الثقة، بما يحقق قيمة مستدامة لعملائنا.",
+                    "We are committed to professional independence, objectivity in evaluation, integrity in execution, and full confidentiality of information, with a continuous focus on quality, professional development, and long-term relationships built on trust, delivering sustainable value to our clients."
+                  )}
+                </p>
               </div>
             </div>
           </div>
+
         </div>
       </div>
     </section>
   )
 }
 
-// Standards Section matching Screenshots 1 & 3
+// Brand Promise — from the Yseer brand guideline
+export function BrandPromiseSection() {
+  const { language } = useLanguage()
+  const promises = [
+    {
+      icon: LineChart,
+      ar: "تقديم رؤى مالية دقيقة وموثوقة تدعم اتخاذ القرار.",
+      en: "Deliver accurate and reliable financial insights to support decision-making.",
+    },
+    {
+      icon: Handshake,
+      ar: "بناء شراكات طويلة الأمد قائمة على الثقة والقيمة المستدامة.",
+      en: "Build long-term partnerships based on trust and sustainable value.",
+    },
+    {
+      icon: Scale,
+      ar: "الالتزام بأعلى معايير النزاهة والشفافية المهنية.",
+      en: "Uphold the highest standards of integrity and professional transparency.",
+    },
+    {
+      icon: ShieldCheck,
+      ar: "تمكين المنشآت من تحسين أداء أنظمتها المالية وتقليل المخاطر.",
+      en: "Enable organizations to improve financial system performance and minimize risks.",
+    },
+  ]
+
+  return (
+    <section className="promise-section">
+      <div className="container">
+        <div className="promise-head">
+          <h2 className="section-title-clean">{tx(language, "وعدنا", "Our Promise")}</h2>
+          <p>
+            {tx(
+              language,
+              "قيمنا الأساسية: الوضوح، والبساطة، والثقة.",
+              "Our core values: clarity, simplicity, and trust."
+            )}
+          </p>
+        </div>
+        <div className="promise-grid">
+          {promises.map(({ icon: Icon, ar, en }) => (
+            <article key={en} className="promise-card">
+              <span className="promise-icon">
+                <Icon size={22} />
+              </span>
+              <p>{tx(language, ar, en)}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+// Standards Section
 export function StandardsSection() {
   const { language } = useLanguage()
 
@@ -748,7 +756,7 @@ export function StandardsSection() {
   )
 }
 
-// Services Grid matching Screenshot 3
+// Services Grid
 export function ServicesSection() {
   const { language } = useLanguage()
   const isAr = language === "ar"
@@ -817,7 +825,7 @@ export function ServiceGrid({ compact = false }: { compact?: boolean }) {
   )
 }
 
-// Why Yseer Section matching Screenshots 2 & 3
+// Why Yseer Section
 export function WhySection() {
   const { language } = useLanguage()
 
@@ -843,7 +851,7 @@ export function WhySection() {
   )
 }
 
-// Partners in Success matching Screenshot 2 with continuous animated marquee carousel
+// Partners in Success — continuous animated marquee carousel
 export function PartnersSection() {
   const { language } = useLanguage()
 
@@ -982,44 +990,8 @@ export function FaqSection() {
   const { language } = useLanguage()
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
-  const faqs = [
-    {
-      qAr: "متى تكون المنشأة ملزمة نظامًا بتعيين مراجع حسابات قانوني؟",
-      qEn: "When is a company legally required to appoint a certified auditor?",
-      aAr: "وفقًا لنظام الشركات واللوائح المعمول بها في المملكة، تلتزم الشركات المساهمة، والشركات ذات المسؤولية المحدودة التي تتجاوز المعايير النظامية (مثل حجم رأس المال أو الإيرادات السنوية أو عدد العاملين)، وكذلك المنشآت التي تتطلب جهات التمويل أو المناقصات الحكومية فحص قوائمها، بتعيين مراجع حسابات قانوني مرخص ومستقل لإصدار القوائم المالية المدققة.",
-      aEn: "Under the Saudi Companies Law and regulatory frameworks, joint-stock companies, LLCs exceeding statutory thresholds (in capital, revenue, or headcount), and entities seeking bank financing or government tenders are legally required to appoint an independent certified public accountant (CPA) to audit and issue audited financial statements.",
-    },
-    {
-      qAr: "ما الفرق الأساسي بين مسك الدفاتر والمراجعة والتدقيق المالي؟",
-      qEn: "What is the key difference between bookkeeping and statutory auditing?",
-      aAr: "مسك الدفاتر يركز على التسجيل اليومي للمعاملات المالية، والقيود المحاسبية، ومطابقة الحسابات البنكية، وإعداد موازين المراجعة الدورية. أما المراجعة والتدقيق القانوني فهي عملية فحص وتحقق مستقلة ومحايدة لتلك القوائم للتأكد من عدالتها وخلوها من الأخطاء الجوهرية ومطابقتها لمعايير المحاسبة الدولية (IFRS).",
-      aEn: "Bookkeeping focuses on day-to-day transaction recording, journal entries, bank reconciliations, and periodic trial balances. Statutory auditing, on the other hand, is an independent, objective evaluation of these financial statements to verify fairness, compliance with IFRS, and absence of material misstatements.",
-    },
-    {
-      qAr: "كيف تسهم يسير في حماية منشأتي من الغرامات الزكوية والضريبية؟",
-      qEn: "How does Yseer protect my business from Zakat and Tax penalties?",
-      aAr: "نقوم بإجراء فحص ومطابقة شاملة لكافة الفواتير والمستندات قبل رفع الإقرارات لضمان سلامة العمليات المحاسبية، مع الالتزام الصارم بالمواعيد النظامية المحددة من هيئة الزكاة والضريبة والجمارك (ZATCA)، وتقديم المشورة الوقائية لتجنب أي فروقات فحص أو غرامات تأخير أو تعديل.",
-      aEn: "We conduct a thorough pre-audit reconciliation of invoices and records before submission to ensure complete tax accuracy. By strictly adhering to ZATCA deadlines and providing proactive advisory, we help prevent late-filing fines, inspection variances, and unexpected assessments.",
-    },
-    {
-      qAr: "هل تقدم يسير الدعم لمرحلة الربط والتكامل في الفوترة الإلكترونية (ZATCA)؟",
-      qEn: "Do you support ZATCA E-Invoicing Phase 2 (Integration & Linking)?",
-      aAr: "نعم، نقدم استشارات متخصصة لمراجعة مدى جاهزية الأنظمة والبرامج المحاسبية لدى المنشأة للربط المباشر مع منصة 'فاتورة' التابعة للهيئة، والتحقق من استيفاء المتطلبات الفنية والضريبية وقوالب الفواتير (XML/CSID) وتدريب فريقك المالي لضمان استمرارية الأعمال دون عوائق.",
-      aEn: "Yes, we provide specialized advisory to assess your accounting software's readiness for direct API integration with ZATCA's FATOORA platform, verifying technical compliance, XML/CSID specifications, and training your financial team for smooth, uninterrupted operations.",
-    },
-    {
-      qAr: "هل تقدم يسير خدماتها في كافة مدن ومناطق المملكة أم في القصيم فقط؟",
-      qEn: "Does Yseer serve clients across all Saudi regions or only Al Qassim?",
-      aAr: "مقرنا الرئيسي في القصيم (بريدة)، ولكننا نخدم منشآت وشركات في جميع مناطق ومدن المملكة، بما في ذلك الرياض، جدة، الدمام، والمدينة المنورة. نعتمد منظومة عمل رقمية آمنة تتيح التواصل ومشاركة المستندات بسلاسة مع إمكانية الزيارات الميدانية عند الحاجة.",
-      aEn: "While our headquarters is in Al Qassim (Buraydah), we proudly serve businesses across the entire Kingdom, including Riyadh, Jeddah, Dammam, and Madinah, via secure digital cloud collaboration, complemented by on-site field visits whenever required.",
-    },
-    {
-      qAr: "كيف يمكننا بدء التعاقد أو الحصول على استشارة وعرض سعر مخصص؟",
-      qEn: "How can we get started or request a tailored consultation and quote?",
-      aAr: "بكل بساطة يمكنك الضغط على زر 'اطلب عرض سعر' أو التواصل معنا مباشرة عبر الواتساب أو الهاتف (920031899). سيتواصل معك أحد مستشارينا الماليين لفهم حجم ونشاط منشأتك بدقة وتقديم خطة عمل وعرض سعر مخصص يلبي احتياجك خلال يوم عمل واحد.",
-      aEn: "Simply click 'Request a Quote' or contact us directly via WhatsApp or phone (920031899). One of our senior advisors will connect with you to review your company's scope and provide a tailored proposal and transparent quotation within one business day.",
-    },
-  ]
+  const faqs = faqItems
+
 
   function toggleItem(index: number) {
     setOpenIndex(openIndex === index ? null : index)
@@ -1105,7 +1077,7 @@ export function FaqSection() {
   )
 }
 
-// Contact Us Section matching Screenshot 2
+// Contact Us Section
 export function ContactSection() {
   const { language } = useLanguage()
   const isAr = language === "ar"
@@ -1371,10 +1343,10 @@ export function SiteFooter() {
           <div className="footer-contact">
             <h3>{tx(language, "يسعدنا تواصلك", "Get in touch")}</h3>
             <a href="tel:920031899">
-              <Phone size={17} /> 920031899
+              <Phone size={17} /> <span dir="ltr">920031899</span>
             </a>
             <a href="tel:+966537177706">
-              <Phone size={17} /> +966 53 717 7706
+              <Phone size={17} /> <span dir="ltr">+966 53 717 7706</span>
             </a>
             <a href="mailto:info@yseercpa.sa">
               <Mail size={17} /> info@yseercpa.sa
@@ -1564,20 +1536,42 @@ export function ContactForm({ hiring = false }: { hiring?: boolean }) {
 export function PageHero({
   eyebrow,
   title,
+  titleAccent,
   description,
+  image,
+  imagePosition = "center",
 }: {
   eyebrow: string
   title: string
+  /** Optional second part of the title, shown on its own line in teal (like the home hero) */
+  titleAccent?: string
   description: string
+  /** Optional background photo (from the brand guideline set in /public/brand) */
+  image?: string
+  imagePosition?: string
 }) {
   const { language } = useLanguage()
   return (
-    <section className="page-hero">
+    <section className={image ? "page-hero page-hero--photo" : "page-hero"}>
+      {image && (
+        <div className="page-hero-bg" aria-hidden="true">
+          <Image src={image} alt="" fill priority sizes="100vw" quality={85} className="page-hero-bg-img" style={{ objectPosition: imagePosition }} />
+          <div className="page-hero-bg-overlay" />
+        </div>
+      )}
       <div className="container page-hero-inner">
         <span className="eyebrow">
           <i /> {eyebrow}
         </span>
-        <h1 className="page-hero-title">{title}</h1>
+        <h1 className="page-hero-title">
+          {title}
+          {titleAccent && (
+            <>
+              {" "}
+              <span className="page-hero-accent">{titleAccent}</span>
+            </>
+          )}
+        </h1>
         <p className="page-hero-desc">{description}</p>
         <div className="breadcrumb">
           <Link href={localizedHref("/", language)}>{tx(language, "الرئيسية", "Home")}</Link>
@@ -1592,16 +1586,3 @@ export function PageHero({
   )
 }
 
-export function ContactStrip() {
-  const { language } = useLanguage()
-  return (
-    <div className="contact-strip">
-      <span>
-        <Clock3 size={16} /> {tx(language, "نرد عليك خلال يوم عمل", "We respond within one business day")}
-      </span>
-      <a href="tel:920031899">
-        <Phone size={16} /> 920031899
-      </a>
-    </div>
-  )
-}
