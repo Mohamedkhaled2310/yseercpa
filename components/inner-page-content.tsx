@@ -51,7 +51,7 @@ export function InnerPageContent({ slug }: { slug: string }) {
             "يسير للاستشارات المهنية شريكك لبناء منظومة مالية أكثر كفاءة وموثوقية.",
             "Yseer Professional Consulting is your partner in building a more efficient and reliable financial function."
           )}
-          image="/brand/meeting-women.jpg"
+          image="/brand/meeting-women.webp"
           imagePosition="center 30%"
         />
         <AboutSection />
@@ -74,7 +74,7 @@ export function InnerPageContent({ slug }: { slug: string }) {
             "حلول عملية وواضحة تساعد منشأتك على بناء أساس مالي متين والنمو بثقة.",
             "Clear, practical solutions to build a strong financial foundation and grow with confidence."
           )}
-          image="/brand/team-laptops.jpg"
+          image="/brand/team-laptops.webp"
           imagePosition="center 45%"
         />
         <ServicesSection />
@@ -107,7 +107,7 @@ export function InnerPageContent({ slug }: { slug: string }) {
             "نؤمن بالشراكات المهنية القائمة على الوضوح والالتزام وتحقيق أثر يدوم.",
             "We believe in professional partnerships built on clarity, commitment and lasting impact."
           )}
-          image="/brand/handshake-office.jpg"
+          image="/brand/handshake-office.webp"
           imagePosition="center 18%"
         />
         <PartnersSection />
@@ -184,7 +184,7 @@ export function InnerPageContent({ slug }: { slug: string }) {
             "نبحث عن كفاءات طموحة تسهم في تطوير مستقبل المحاسبة والاستشارات.",
             "We’re looking for ambitious professionals ready to shape the future of accounting and consulting."
           )}
-          image="/brand/contract-signing.jpg"
+          image="/brand/contract-signing.webp"
           imagePosition="center 60%"
         />
         <section className="inner-section">
@@ -251,7 +251,7 @@ export function InnerPageContent({ slug }: { slug: string }) {
           "شاركنا احتياجك، ونساعدك في تحديد الخطوة المناسبة لمنشأتك.",
           "Tell us what your business needs. We’ll help you identify the right next step."
         )}
-        image="/brand/office-lounge.jpg"
+        image="/brand/office-lounge.webp"
           imagePosition="center 60%"
         />
       <ContactSection />

@@ -76,9 +76,9 @@ export const socialLinks = [
     href: "https://www.instagram.com/yseercpa?igsh=MTR0dnZpNHBrcm4xdg==",
     icon: ({ size = 16 }: { size?: number }) => (
       <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
-        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+        <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
       </svg>
     ),
   },
@@ -88,8 +88,8 @@ export const socialLinks = [
     href: "https://wa.me/966537177706",
     icon: ({ size = 16 }: { size?: number }) => (
       <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/>
-        <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/>
+        <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+        <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
       </svg>
     ),
   },
@@ -99,9 +99,9 @@ export const socialLinks = [
     href: "https://www.linkedin.com/company/yseer-cpa/",
     icon: ({ size = 16 }: { size?: number }) => (
       <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-        <rect width="4" height="12" x="2" y="9"/>
-        <circle cx="4" cy="4" r="2"/>
+        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+        <rect width="4" height="12" x="2" y="9" />
+        <circle cx="4" cy="4" r="2" />
       </svg>
     ),
   },
@@ -111,7 +111,7 @@ export const socialLinks = [
     href: "https://x.com/yseercpa?s=21",
     icon: ({ size = 16 }: { size?: number }) => (
       <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
-        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
       </svg>
     ),
   },
@@ -353,7 +353,7 @@ export function HeroSection() {
     <section className="hero-modern" id="home">
       <div className="hero-bg" aria-hidden="true">
         <Image
-          src="/brand/hero-finance.jpg"
+          src="/brand/hero-finance.webp"
           quality={85}
           alt=""
           fill
@@ -379,7 +379,7 @@ export function HeroSection() {
             {tx(
               language,
               "نحول بياناتك المالية إلى رؤى تدعم قراراتك من خلال حلول محاسبية واستشارية تمكن أعمالك من النمو",
-              "We transform your financial data into actionable insights that empower your strategic decisions through tailored accounting and advisory solutions."
+              "We transform your financial data into actionable insights that empower your strategic decisions through tailored accounting and advisory solutions"
             )}
           </p>
 
@@ -560,8 +560,8 @@ export function AccreditationStrip() {
           <p className="accreditation-subtitle">
             {tx(
               language,
-              "نمارس أعمالنا وخدماتنا المهنية وفق أعلى المعايير التنظيمية والرقابية الصادرة عن الهيئات الرسمية في المملكة العربية السعودية.",
-              "We operate under the highest standards certified by regulatory and professional bodies in the Kingdom of Saudi Arabia."
+              "نمارس أعمالنا وخدماتنا المهنية وفق أعلى المعايير التنظيمية والرقابية الصادرة عن الهيئات الرسمية في المملكة العربية السعودية",
+              "We operate under the highest standards certified by regulatory and professional bodies in the Kingdom of Saudi Arabia"
             )}
           </p>
         </div>
@@ -602,7 +602,18 @@ export function AboutSection() {
   return (
     <section className="about-modern" id="about">
       <div className="about-bg" aria-hidden="true">
-        <Image src="/brand/team-laptops.jpg" alt="" fill sizes="100vw" quality={85} className="about-bg-img" />
+        <Image
+          src="/brand/team-laptops.webp"
+          alt={tx(
+            language,
+            "فريق يسير للاستشارات المهنية - محاسب قانوني ومراجعة حسابات واستشارات زكوية وضريبية في بريدة والقصيم",
+            "Yseer Professional Consulting team - Chartered Accountants, Auditors, Zakat & Tax Advisors in Buraydah, Saudi Arabia"
+          )}
+          fill
+          sizes="100vw"
+          quality={90}
+          className="about-bg-img"
+        />
         <div className="about-bg-overlay" />
       </div>
       <div className="container">
@@ -615,8 +626,8 @@ export function AboutSection() {
             <p className="about-lead-paragraph">
               {tx(
                 language,
-                "يسير للاستشارات المهنية شريكك في بناء منظومة مالية أكثر كفاءة وموثوقية، نقدم خدمات المراجعة والاستشارات المالية، والزكوية والضريبية لمساعدة المنشآت على تعزيز الامتثال ورفع جودة التقارير المالية واتخاذ قرارات مبنية على بيانات دقيقة تدعم النمو والاستدامة.",
-                "Yseer Professional Consulting is your partner in building a more efficient and reliable financial infrastructure. We provide audit, financial, Zakat, and tax advisory services to help businesses enhance compliance, improve reporting quality, and make data-driven decisions that foster growth and sustainability."
+                "يسير للاستشارات المهنية شريكك في بناء منظومة مالية أكثر كفاءة وموثوقية، نقدم خدمات المراجعة والاستشارات المالية، والزكوية والضريبية لمساعدة المنشآت على تعزيز الامتثال ورفع جودة التقارير المالية واتخاذ قرارات مبنية على بيانات دقيقة تدعم النمو والاستدامة",
+                "Yseer Professional Consulting is your partner in building a more efficient and reliable financial infrastructure. We provide audit, financial, Zakat, and tax advisory services to help businesses enhance compliance, improve reporting quality, and make data-driven decisions that foster growth and sustainability"
               )}
             </p>
 
@@ -638,8 +649,8 @@ export function AboutSection() {
                 <p>
                   {tx(
                     language,
-                    "أن نكون من بيوت الخبرة المهنية الرائدة في المملكة العربية السعودية، والشريك الموثوق للمنشآت في تطوير أنظمتها المالية وتعزيز الشفافية وجودة التقارير المالية بما يدعم النمو المستدام ويتماشى مع مستهدفات رؤية المملكة 2030.",
-                    "To be one of the premier professional advisory firms in the Kingdom of Saudi Arabia, and the trusted partner for enterprises advancing financial systems, transparency, and reporting quality in alignment with Saudi Vision 2030."
+                    "أن نكون من بيوت الخبرة المهنية الرائدة في المملكة العربية السعودية، والشريك الموثوق للمنشآت في تطوير أنظمتها المالية وتعزيز الشفافية وجودة التقارير المالية بما يدعم النمو المستدام ويتماشى مع مستهدفات رؤية المملكة 2030",
+                    "To be one of the premier professional advisory firms in the Kingdom of Saudi Arabia, and the trusted partner for enterprises advancing financial systems, transparency, and reporting quality in alignment with Saudi Vision 2030"
                   )}
                 </p>
               </div>
@@ -655,8 +666,8 @@ export function AboutSection() {
                 <p>
                   {tx(
                     language,
-                    "تقديم خدمات مهنية مستقلة وموثوقة في مجالات المراجعة والاستشارات المالية والزكوية والضريبية، من خلال فرق عمل مؤهلة ومنهجيات تنفيذ احترافية تمكن عملاءنا من تحسين كفاءة الأداء المالي وتقليل المخاطر وتحقيق أعلى مستويات الامتثال.",
-                    "To deliver independent, trusted services in audit, financial, Zakat, and tax advisory through certified teams and rigorous execution methodologies that empower clients to optimize financial performance, mitigate risk, and achieve peak compliance."
+                    "تقديم خدمات مهنية مستقلة وموثوقة في مجالات المراجعة والاستشارات المالية والزكوية والضريبية، من خلال فرق عمل مؤهلة ومنهجيات تنفيذ احترافية تمكن عملاءنا من تحسين كفاءة الأداء المالي وتقليل المخاطر وتحقيق أعلى مستويات الامتثال",
+                    "To deliver independent, trusted services in audit, financial, Zakat, and tax advisory through certified teams and rigorous execution methodologies that empower clients to optimize financial performance, mitigate risk, and achieve peak compliance"
                   )}
                 </p>
               </div>
@@ -672,8 +683,8 @@ export function AboutSection() {
                 <p>
                   {tx(
                     language,
-                    "نلتزم بالاستقلالية المهنية والموضوعية في التقييم والنزاهة في التنفيذ والسرية التامة للمعلومات، مع تركيز مستمر على جودة الأداء والتطوير المهني وبناء علاقات طويلة الأمد قائمة على الثقة، بما يحقق قيمة مستدامة لعملائنا.",
-                    "We are committed to professional independence, objectivity in evaluation, integrity in execution, and full confidentiality of information, with a continuous focus on quality, professional development, and long-term relationships built on trust, delivering sustainable value to our clients."
+                    "نلتزم بالاستقلالية المهنية والموضوعية في التقييم والنزاهة في التنفيذ والسرية التامة للمعلومات، مع تركيز مستمر على جودة الأداء والتطوير المهني وبناء علاقات طويلة الأمد قائمة على الثقة، بما يحقق قيمة مستدامة لعملائنا",
+                    "We are committed to professional independence, objectivity in evaluation, integrity in execution, and full confidentiality of information, with a continuous focus on quality, professional development, and long-term relationships built on trust, delivering sustainable value to our clients"
                   )}
                 </p>
               </div>
@@ -692,23 +703,23 @@ export function BrandPromiseSection() {
   const promises = [
     {
       icon: LineChart,
-      ar: "تقديم رؤى مالية دقيقة وموثوقة تدعم اتخاذ القرار.",
-      en: "Deliver accurate and reliable financial insights to support decision-making.",
+      ar: "تقديم رؤى مالية دقيقة وموثوقة تدعم اتخاذ القرار",
+      en: "Deliver accurate and reliable financial insights to support decision-making",
     },
     {
       icon: Handshake,
-      ar: "بناء شراكات طويلة الأمد قائمة على الثقة والقيمة المستدامة.",
-      en: "Build long-term partnerships based on trust and sustainable value.",
+      ar: "بناء شراكات طويلة الأمد قائمة على الثقة والقيمة المستدامة",
+      en: "Build long-term partnerships based on trust and sustainable value",
     },
     {
       icon: Scale,
-      ar: "الالتزام بأعلى معايير النزاهة والشفافية المهنية.",
-      en: "Uphold the highest standards of integrity and professional transparency.",
+      ar: "الالتزام بأعلى معايير النزاهة والشفافية المهنية",
+      en: "Uphold the highest standards of integrity and professional transparency",
     },
     {
       icon: ShieldCheck,
-      ar: "تمكين المنشآت من تحسين أداء أنظمتها المالية وتقليل المخاطر.",
-      en: "Enable organizations to improve financial system performance and minimize risks.",
+      ar: "تمكين المنشآت من تحسين أداء أنظمتها المالية وتقليل المخاطر",
+      en: "Enable organizations to improve financial system performance and minimize risks",
     },
   ]
 
@@ -720,8 +731,8 @@ export function BrandPromiseSection() {
           <p>
             {tx(
               language,
-              "قيمنا الأساسية: الوضوح، والبساطة، والثقة.",
-              "Our core values: clarity, simplicity, and trust."
+              "قيمنا الأساسية: الوضوح، والبساطة، والثقة",
+              "Our core values: clarity, simplicity, and trust"
             )}
           </p>
         </div>
@@ -777,8 +788,8 @@ export function ServicesSection() {
           <p className="services-lead-text">
             {tx(
               language,
-              "حلول مالية واستشارية متكاملة مصممة لدعم دقة أرقامك وتسهيل قراراتك الاستراتيجية.",
-              "Comprehensive financial and advisory solutions tailored to bring precision to your numbers and empower strategic decisions."
+              "حلول مالية واستشارية متكاملة مصممة لدعم دقة أرقامك وتسهيل قراراتك الاستراتيجية",
+              "Comprehensive financial and advisory solutions tailored to bring precision to your numbers and empower strategic decisions"
             )}
           </p>
         </div>
@@ -850,8 +861,8 @@ export function WhySection() {
         <p className="why-yseer-paragraph">
           {tx(
             language,
-            "نعمل في يسير كشريك مهني يركز على تحسين جودة المعلومات المالية، وتعزيز كفاءة الأنظمة، وتقليل المخاطر التنظيمية، من خلال منهجيات تنفيذ احترافية وتوصيات عملية تدعم اتخاذ القرار وتحقيق أداء مالي أكثر استقراراً وكفاءة.",
-            "At Yseer, we act as a trusted professional partner dedicated to elevating financial data quality, enhancing system efficiency, and minimizing regulatory risks through structured execution and practical recommendations that support decisions and yield stable, high-performance financial management."
+            "نعمل في يسير كشريك مهني يركز على تحسين جودة المعلومات المالية، وتعزيز كفاءة الأنظمة، وتقليل المخاطر التنظيمية، من خلال منهجيات تنفيذ احترافية وتوصيات عملية تدعم اتخاذ القرار وتحقيق أداء مالي أكثر استقراراً وكفاءة",
+            "At Yseer, we act as a trusted professional partner dedicated to elevating financial data quality, enhancing system efficiency, and minimizing regulatory risks through structured execution and practical recommendations that support decisions and yield stable, high-performance financial management"
           )}
         </p>
       </div>
@@ -1018,8 +1029,8 @@ export function FaqSection() {
           <p className="faq-subtitle-text">
             {tx(
               language,
-              "إليك إجابات أبرز الأسئلة المتكررة حول الخدمات المحاسبية والمراجعة والامتثال الزكوي والضريبي في المملكة.",
-              "Here are answers to common questions regarding accounting, auditing, and Zakat/tax compliance in Saudi Arabia."
+              "إليك إجابات أبرز الأسئلة المتكررة حول الخدمات المحاسبية والمراجعة والامتثال الزكوي والضريبي في المملكة",
+              "Here are answers to common questions regarding accounting, auditing, and Zakat/tax compliance in Saudi Arabia"
             )}
           </p>
         </div>
@@ -1059,7 +1070,7 @@ export function FaqSection() {
         <div className="faq-bottom-cta">
           <div className="faq-bottom-cta-text">
             <h4>{tx(language, "هل لديك استفسار محدد حول منشأتك؟", "Have a specific question about your business?")}</h4>
-            <p>{tx(language, "فريقنا المتخصص من المحاسبين والمستشارين متاح للإجابة على جميع تساؤلاتك بدقة وسرية.", "Our specialized team of CPAs and advisors is ready to answer all your inquiries with precision and confidentiality.")}</p>
+            <p>{tx(language, "فريقنا المتخصص من المحاسبين والمستشارين متاح للإجابة على جميع تساؤلاتك بدقة وسرية", "Our specialized team of CPAs and advisors is ready to answer all your inquiries with precision and confidentiality")}</p>
           </div>
           <div className="faq-bottom-cta-buttons">
             <a
@@ -1068,8 +1079,9 @@ export function FaqSection() {
               rel="noreferrer"
               className="btn-faq-whatsapp"
             >
-              <span>{tx(language, "تحدث مع مستشار عبر واتساب", "Chat with Advisor on WhatsApp")}</span>
               <OfficialWhatsAppIcon size={20} />
+              <span>{tx(language, "تحدث مع مستشار عبر واتساب", "Chat with Advisor on WhatsApp")}</span>
+
             </a>
             <Link
               href={localizedHref("/تواصل-معنا", language)}
@@ -1105,7 +1117,7 @@ export function ContactSection() {
     const details = String(form.get("details") || "").trim()
 
     if (!firstName || !phone || !details) {
-      setFormError(tx(language, "فضلاً أكمل الحقول الأساسية المطلوبة.", "Please fill in the required fields."))
+      setFormError(tx(language, "فضلاً أكمل الحقول الأساسية المطلوبة", "Please fill in the required fields"))
       return
     }
 
@@ -1193,7 +1205,7 @@ export function ContactSection() {
               {formError && <p className="form-error-alert">{formError}</p>}
               {formSent && (
                 <p className="form-success-alert">
-                  <Check size={16} /> {tx(language, "تم إعداد رسالتك بنجاح. أرسلها عبر تطبيق البريد.", "Message draft ready. Send it via your mail app.")}
+                  <Check size={16} /> {tx(language, "تم إعداد رسالتك بنجاح. أرسلها عبر تطبيق البريد", "Message draft ready. Send it via your mail app")}
                 </p>
               )}
 
@@ -1318,8 +1330,8 @@ export function SiteFooter() {
             <p>
               {tx(
                 language,
-                "نجاح أعمالك يبدأ من وضوح أرقامك. شريكك المهني لنمو مالي مستدام.",
-                "Your business success begins with clear numbers. Your trusted partner for sustainable growth."
+                "نجاح أعمالك يبدأ من وضوح أرقامك. شريكك المهني لنمو مالي مستدام",
+                "Your business success begins with clear numbers. Your trusted partner for sustainable growth"
               )}
             </p>
             {/* Social media icons in footer */}
@@ -1386,7 +1398,7 @@ export function SiteFooter() {
               `© ${new Date().getFullYear()} Yseer Professional Consulting. All rights reserved.`
             )}
           </span>
-          <span>{tx(language, "نصنع وضوحًا ماليًا يدوم.", "Building lasting financial clarity.")}</span>
+          <span>{tx(language, "نصنع وضوحًا ماليًا يدوم", "Building lasting financial clarity")}</span>
           <span className="footer-credit" dir="ltr">
             Developed with <Heart size={12} className="footer-credit-heart" fill="currentColor" aria-label="love" /> by{" "}
             <strong>Devaura Tech</strong>
@@ -1433,7 +1445,7 @@ export function ContactForm({ hiring = false }: { hiring?: boolean }) {
     const email = String(data.get("email") || "").trim()
     const details = String(data.get("details") || "").trim()
     if (!name || !email || !details) {
-      setError(tx(language, "فضلاً أكمل الحقول المطلوبة.", "Please complete all required fields."))
+      setError(tx(language, "فضلاً أكمل الحقول المطلوبة", "Please complete all required fields"))
       return
     }
     const subject = encodeURIComponent(
@@ -1443,12 +1455,10 @@ export function ContactForm({ hiring = false }: { hiring?: boolean }) {
     )
     const body = encodeURIComponent(
       language === "ar"
-        ? `الاسم: ${name}\nالبريد: ${email}\nالهاتف: ${data.get("phone") || "غير مذكور"}\n${
-            hiring ? "المسمى الوظيفي" : `الخدمة: ${data.get("service") || "غير محددة"}`
-          }\n\n${details}`
-        : `Name: ${name}\nEmail: ${email}\nPhone: ${data.get("phone") || "Not provided"}\n${
-            hiring ? "Position" : "Service"
-          }: ${data.get("service") || "Not specified"}\n\n${details}`
+        ? `الاسم: ${name}\nالبريد: ${email}\nالهاتف: ${data.get("phone") || "غير مذكور"}\n${hiring ? "المسمى الوظيفي" : `الخدمة: ${data.get("service") || "غير محددة"}`
+        }\n\n${details}`
+        : `Name: ${name}\nEmail: ${email}\nPhone: ${data.get("phone") || "Not provided"}\n${hiring ? "Position" : "Service"
+        }: ${data.get("service") || "Not specified"}\n\n${details}`
     )
     window.location.href = `mailto:info@yseercpa.sa?subject=${subject}&body=${body}`
     setSent(true)
@@ -1521,8 +1531,8 @@ export function ContactForm({ hiring = false }: { hiring?: boolean }) {
         <span>
           {tx(
             language,
-            "لن نستخدم بياناتك إلا للتواصل بشأن طلبك.",
-            "Your details will only be used to respond to your request."
+            "لن نستخدم بياناتك إلا للتواصل بشأن طلبك",
+            "Your details will only be used to respond to your request"
           )}
         </span>
       </div>
@@ -1536,8 +1546,8 @@ export function ContactForm({ hiring = false }: { hiring?: boolean }) {
           <Check size={17} />{" "}
           {tx(
             language,
-            "تم تجهيز رسالة بريدك. أرسلها من تطبيق البريد لإكمال الطلب.",
-            "Your email draft is ready. Send it from your mail app to complete your request."
+            "تم تجهيز رسالة بريدك. أرسلها من تطبيق البريد لإكمال الطلب",
+            "Your email draft is ready. Send it from your mail app to complete your request"
           )}
         </p>
       )}
