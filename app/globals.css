@@ -2965,7 +2965,7 @@ html[lang="en"] .form-field input {
    ========================================================= */
 .stats-strip {
   position: relative;
-  padding: 64px 0;
+  padding: 46px 0;
   background:
     radial-gradient(circle at 15% 0%, rgba(0,183,166,.18), transparent 45%),
     radial-gradient(circle at 90% 100%, rgba(127,224,212,.12), transparent 45%),
@@ -2974,16 +2974,17 @@ html[lang="en"] .form-field input {
 .stats-strip .stats-inner {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  text-align: start;
+  gap: 16px;
+  text-align: center;
 }
 .stats-strip .stat-card {
   position: relative;
   flex-direction: row;
+  justify-content: center;
   align-items: center;
-  gap: 18px;
-  padding: 26px 26px;
-  border-radius: 18px;
+  gap: 12px;
+  padding: 14px 14px;
+  border-radius: 14px;
   background: linear-gradient(145deg, rgba(255,255,255,.08), rgba(255,255,255,.025));
   border: 1px solid rgba(255,255,255,.1);
   box-shadow: 0 10px 30px rgba(0,0,0,.18);
@@ -3003,17 +3004,17 @@ html[lang="en"] .form-field input {
 .stats-strip .stat-card:hover::after { opacity: 1; }
 .stats-strip .stat-icon-wrap {
   flex: 0 0 auto;
-  width: 60px; height: 60px; margin: 0;
-  border-radius: 16px;
+  width: 40px; height: 40px; margin: 0;
+  border-radius: 10px;
   background: rgba(0,183,166,.14);
   border: 1px solid rgba(0,183,166,.3);
   color: #7fe0d4;
 }
 .stats-strip .stat-card:hover .stat-icon-wrap { background: #00b7a6; color: #023632; border-color: #00b7a6; }
-.stats-strip .stat-text { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-html[dir="rtl"] .stats-strip .stat-number { text-align: right; }
-.stats-strip .stat-number { font-size: clamp(30px, 3vw, 40px); }
-.stats-strip .stat-label { font-size: 14px; color: rgba(255,255,255,.72); white-space: normal; }
+.stats-strip .stat-text { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 3px; min-width: 0; }
+html[dir="rtl"] .stats-strip .stat-number { text-align: center; }
+.stats-strip .stat-number { font-size: clamp(20px, 2vw, 26px); text-align: center; }
+.stats-strip .stat-label { font-size: 12px; color: rgba(255,255,255,.72); white-space: normal; text-align: center; }
 
 @media (max-width: 1100px) {
   .stats-strip .stats-inner { grid-template-columns: repeat(3, 1fr); row-gap: 20px; }
