@@ -9108,3 +9108,14 @@ html[dir="rtl"] .services-modern-section::after {
   background: rgba(6, 34, 31, 0.62) !important;
   border: 1px solid rgba(0, 183, 166, 0.24) !important;
 }
+
+/* Keep Services background crisp on mobile without stretching */
+@media (max-width: 768px) {
+  .services-modern-section,
+  :root:not([data-theme="dark"]) .services-modern-section,
+  [data-theme="dark"] .services-modern-section,
+  :root[data-theme="dark"] .services-modern-section {
+    background-size: cover !important;
+    background-position: center !important;
+  }
+}

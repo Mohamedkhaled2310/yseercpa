@@ -46,10 +46,10 @@ export function InnerPageContent({ slug }: { slug: string }) {
         <PageHero
           eyebrow={t("عن يسير", "About Yseer")}
           title={t("نؤمن أن الوضوح", "We believe clarity")}
-          titleAccent={t("يصنع فرقًا.", "makes a difference.")}
+          titleAccent={t("يصنع فرقًا", "makes a difference")}
           description={t(
-            "يسير للاستشارات المهنية شريكك لبناء منظومة مالية أكثر كفاءة وموثوقية.",
-            "Yseer Professional Consulting is your partner in building a more efficient and reliable financial function."
+            "يسير للاستشارات المهنية شريكك لبناء منظومة مالية أكثر كفاءة وموثوقية",
+            "Yseer Professional Consulting is your partner in building a more efficient and reliable financial function"
           )}
           image="/brand/meeting-women.webp"
           imagePosition="center 30%"
@@ -69,10 +69,10 @@ export function InnerPageContent({ slug }: { slug: string }) {
         <PageHero
           eyebrow={t("خدماتنا", "Our services")}
           title={t("خبرة مالية", "Financial expertise")}
-          titleAccent={t("لكل مرحلة.", "for every stage.")}
+          titleAccent={t("لكل مرحلة", "for every stage")}
           description={t(
-            "حلول عملية وواضحة تساعد منشأتك على بناء أساس مالي متين والنمو بثقة.",
-            "Clear, practical solutions to build a strong financial foundation and grow with confidence."
+            "حلول عملية وواضحة تساعد منشأتك على بناء أساس مالي متين والنمو بثقة",
+            "Clear, practical solutions to build a strong financial foundation and grow with confidence"
           )}
           image="/brand/team-laptops.webp"
           imagePosition="center 45%"
@@ -85,7 +85,7 @@ export function InnerPageContent({ slug }: { slug: string }) {
               <span className="eyebrow eyebrow-light">
                 <i /> {t("لست متأكدًا من الخدمة؟", "Not sure what you need?")}
               </span>
-              <h2>{t("نساعدك تحدد البداية.", "We’ll help you find the right starting point.")}</h2>
+              <h2>{t("نساعدك تحدد البداية", "We’ll help you find the right starting point")}</h2>
             </div>
             <Link className="button button-lime" href={localizedHref("/تواصل-معنا", language)}>
               {t("تحدث مع فريقنا", "Talk to our team")} <ArrowLeft size={17} />
@@ -102,10 +102,10 @@ export function InnerPageContent({ slug }: { slug: string }) {
         <PageHero
           eyebrow={t("شركاؤنا", "Our partners")}
           title={t("الثقة", "Trust is")}
-          titleAccent={t("تُبنى معًا.", "built together.")}
+          titleAccent={t("تُبنى معًا", "built together")}
           description={t(
-            "نؤمن بالشراكات المهنية القائمة على الوضوح والالتزام وتحقيق أثر يدوم.",
-            "We believe in professional partnerships built on clarity, commitment and lasting impact."
+            "نؤمن بالشراكات المهنية القائمة على الوضوح والالتزام وتحقيق أثر يدوم",
+            "We believe in professional partnerships built on clarity, commitment and lasting impact"
           )}
           image="/brand/handshake-office.webp"
           imagePosition="center 18%"
@@ -115,10 +115,10 @@ export function InnerPageContent({ slug }: { slug: string }) {
           <div className="container partners-page">
             <SectionHeading
               eyebrow={t("شركاء يسير", "Yseer partnerships")}
-              title={t("علاقات نعتز بها.", "Relationships we value.")}
+              title={t("علاقات نعتز بها", "Relationships we value")}
               description={t(
-                "نعمل مع منشآت وفرق من قطاعات متنوعة، ونبني كل علاقة على فهم الاحتياج وتقديم قيمة عملية.",
-                "We work with organizations across industries, building every relationship on a clear understanding of needs and practical value."
+                "نعمل مع منشآت وفرق من قطاعات متنوعة، ونبني كل علاقة على فهم الاحتياج وتقديم قيمة عملية",
+                "We work with organizations across industries, building every relationship on a clear understanding of needs and practical value"
               )}
             />
             <div className="partner-categories">
@@ -127,22 +127,22 @@ export function InnerPageContent({ slug }: { slug: string }) {
                   icon: Users,
                   title: "منشآت نامية",
                   titleEn: "Growing businesses",
-                  text: "دعم المنظومات المالية للمنشآت في مراحل نموها المختلفة.",
-                  textEn: "Supporting financial operations through every stage of business growth.",
+                  text: "دعم المنظومات المالية للمنشآت في مراحل نموها المختلفة",
+                  textEn: "Supporting financial operations through every stage of business growth",
                 },
                 {
                   icon: FileCheck2,
                   title: "جهات مهنية",
                   titleEn: "Professional firms",
-                  text: "تعاون مبني على جودة العمل والالتزام بالمعايير.",
-                  textEn: "Collaboration grounded in quality and professional standards.",
+                  text: "تعاون مبني على جودة العمل والالتزام بالمعايير",
+                  textEn: "Collaboration grounded in quality and professional standards",
                 },
                 {
                   icon: Sparkles,
                   title: "قطاعات متنوعة",
                   titleEn: "Diverse industries",
-                  text: "فهم احتياجات متعددة بحلول مرنة ومناسبة.",
-                  textEn: "Flexible, relevant solutions shaped around diverse needs.",
+                  text: "فهم احتياجات متعددة بحلول مرنة ومناسبة",
+                  textEn: "Flexible, relevant solutions shaped around diverse needs",
                 },
               ].map(({ icon: Icon, title, titleEn, text, textEn }) => (
                 <article className="partner-category" key={title}>
@@ -162,7 +162,7 @@ export function InnerPageContent({ slug }: { slug: string }) {
               <span className="eyebrow eyebrow-light">
                 <i /> {t("انضم إلى شركائنا", "Become a partner")}
               </span>
-              <h2>{t("لنصنع أثرًا معًا.", "Let’s create lasting impact together.")}</h2>
+              <h2>{t("لنصنع أثرًا معًا", "Let’s create lasting impact together")}</h2>
             </div>
             <Link className="button button-lime" href={localizedHref("/تواصل-معنا", language)}>
               {t("ابدأ التواصل", "Start a conversation")} <ArrowLeft size={17} />
@@ -179,10 +179,10 @@ export function InnerPageContent({ slug }: { slug: string }) {
         <PageHero
           eyebrow={t("التوظيف", "Careers")}
           title={t("مسيرتك المهنية", "Your career")}
-          titleAccent={t("تبدأ من هنا.", "starts here.")}
+          titleAccent={t("تبدأ من هنا", "starts here")}
           description={t(
-            "نبحث عن كفاءات طموحة تسهم في تطوير مستقبل المحاسبة والاستشارات.",
-            "We’re looking for ambitious professionals ready to shape the future of accounting and consulting."
+            "نبحث عن كفاءات طموحة تسهم في تطوير مستقبل المحاسبة والاستشارات",
+            "We’re looking for ambitious professionals ready to shape the future of accounting and consulting"
           )}
           image="/brand/contract-signing.webp"
           imagePosition="center 60%"
@@ -192,12 +192,12 @@ export function InnerPageContent({ slug }: { slug: string }) {
             <div>
               <SectionHeading
                 eyebrow={t("انضم إلى يسير", "Join Yseer")}
-                title={t("مكان يقدّر خبرتك ويطوّرها.", "A place to grow your expertise.")}
+                title={t("مكان يقدّر خبرتك ويطوّرها", "A place to grow your expertise")}
               />
               <p className="body-copy">
                 {t(
-                  "إذا كنت شغوفًا بالدقة، وتحب تحويل الأرقام إلى أثر، يسعدنا التعرف عليك. شاركنا خبراتك واهتماماتك وسنتواصل عند توفر فرصة مناسبة.",
-                  "If you care about precision and turning numbers into meaningful impact, we’d love to hear from you. Tell us about your experience and interests, and we’ll be in touch when a suitable opportunity arises."
+                  "إذا كنت شغوفًا بالدقة، وتحب تحويل الأرقام إلى أثر، يسعدنا التعرف عليك. شاركنا خبراتك واهتماماتك وسنتواصل عند توفر فرصة مناسبة",
+                  "If you care about precision and turning numbers into meaningful impact, we’d love to hear from you. Tell us about your experience and interests, and we’ll be in touch when a suitable opportunity arises"
                 )}
               </p>
               <div className="career-perks">
@@ -246,10 +246,10 @@ export function InnerPageContent({ slug }: { slug: string }) {
       <PageHero
         eyebrow={t("تواصل معنا", "Contact us")}
         title={t("خلّنا نوضح", "Let’s bring clarity")}
-          titleAccent={t("الصورة سوا.", "to your next step.")}
+          titleAccent={t("الصورة سوا", "to your next step")}
         description={t(
-          "شاركنا احتياجك، ونساعدك في تحديد الخطوة المناسبة لمنشأتك.",
-          "Tell us what your business needs. We’ll help you identify the right next step."
+          "شاركنا احتياجك، ونساعدك في تحديد الخطوة المناسبة لمنشأتك",
+          "Tell us what your business needs. We’ll help you identify the right next step"
         )}
         image="/brand/office-lounge.webp"
           imagePosition="center 60%"
