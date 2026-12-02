@@ -21,10 +21,7 @@ export default function HomePage() {
       {/* 2. Stats & metrics bar: 200+ تقارير مهنية, 100+ عميل وشريك, etc. */}
       <StatsStrip />
 
-      {/* 3. Accreditations & Licenses: SOCPA, ZATCA, IFRS, Ministry of Commerce */}
-      <AccreditationStrip />
-
-      {/* 4. About Us ("عن يسير") with Vision, Mission, and profile visual */}
+      {/* 3. About Us ("عن يسير") with Vision, Mission, and profile visual */}
       <AboutSection />
 
       {/* 5. Standards ("معاييرنا") 1 through 7 */}
@@ -39,8 +36,11 @@ export default function HomePage() {
       {/* 8. Partners in success ("شركاؤنا في النجاح") carousel */}
       <PartnersSection />
 
-      {/* 9. Frequently Asked Questions ("الأسئلة الشائعة") */}
+      {/* 8. Frequently Asked Questions ("الأسئلة الشائعة") */}
       <FaqSection />
+
+      {/* 9. Accreditations & Licenses: SOCPA, ZATCA, IFRS, Ministry of Commerce */}
+      <AccreditationStrip />
     </main>
   )
 }

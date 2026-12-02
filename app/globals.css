@@ -9119,3 +9119,21 @@ html[dir="rtl"] .services-modern-section::after {
     background-position: center !important;
   }
 }
+
+/* Slightly more compact Accreditations section */
+.accreditation-strip {
+  padding: 40px 0 !important;
+}
+
+.accreditation-strip .section-head {
+  margin-bottom: 24px !important;
+}
+
+.accreditation-strip .accreditation-card {
+  padding: 16px 14px !important;
+}
+
+.accreditation-strip .accreditation-icon-box {
+  width: 40px !important;
+  height: 40px !important;
+}
