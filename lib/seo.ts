@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { servicePages, servicePath } from '@/lib/services'
 
 export const SITE_URL = 'https://yseercpa.sa'
 
@@ -19,17 +20,19 @@ export const SEO_PAGES = {
     label: { ar: 'الرئيسية', en: 'Home' },
     metadata: {
       ar: {
-        title: 'يسير للاستشارات المهنية | محاسب قانوني ومراجعة في بريدة',
+        title: 'محاسب قانوني في بريدة | مراجعة حسابات وزكاة وضريبة - يسير',
         description:
-          'شريكك المهني في المراجعة والمحاسبة والاستشارات الزكوية والضريبية. نمنح منشأتك وضوحًا في الأرقام وثقة في كل قرار، بخبرة محلية في بريدة والقصيم.',
+          'مكتب يسير للاستشارات المهنية في بريدة: مراجعة حسابات وقوائم مالية معتمدة، مسك دفاتر، الإقرار الزكوي وضريبة القيمة المضافة والفوترة الإلكترونية. اطلب عرض سعر.',
         keywords: [
-          'محاسب قانوني بريدة', 'مكتب محاسبة بريدة', 'مراجع حسابات القصيم', 'مكتب مراجعة حسابات', 'محاسب قانوني القصيم',
-          'تدقيق القوائم المالية', 'مسك دفاتر', 'استشارات مالية', 'استشارات زكوية وضريبية', 'ضريبة القيمة المضافة',
-          'الفوترة الإلكترونية', 'هيئة الزكاة والضريبة والجمارك', 'إقرار ضريبي', 'يسير للاستشارات المهنية',
+          'محاسب قانوني بريدة', 'مكتب محاسب قانوني', 'مكتب محاسبة بريدة', 'مراجع حسابات القصيم', 'مكتب مراجعة حسابات', 'محاسب قانوني القصيم',
+          'محاسب قانوني عنيزة', 'محاسب قانوني الرس', 'أفضل مكتب محاسبة في القصيم', 'مكتب محاسبة قريب مني',
+          'قوائم مالية معتمدة', 'ميزانية معتمدة', 'تدقيق القوائم المالية', 'مسك دفاتر', 'محاسب خارجي', 'استشارات مالية',
+          'الإقرار الزكوي', 'شهادة الزكاة', 'ضريبة القيمة المضافة', 'رفع الإقرار الضريبي', 'الفوترة الإلكترونية',
+          'هيئة الزكاة والضريبة والجمارك', 'يسير للاستشارات المهنية', 'يسير محاسبون',
         ],
       },
       en: {
-        title: 'Yseer | Chartered Accountants & Auditors in Buraydah, KSA',
+        title: 'Chartered Accountants & Auditors in Buraydah, KSA | Yseer',
         description:
           'Your trusted partner in audit, accounting, Zakat and tax advisory. We give Saudi businesses clarity in their numbers and confidence in every decision.',
         keywords: [
@@ -45,9 +48,9 @@ export const SEO_PAGES = {
     label: { ar: 'عن يسير', en: 'About Yseer' },
     metadata: {
       ar: {
-        title: 'من نحن | يسير للاستشارات المهنية في بريدة',
+        title: 'من نحن | يسير محاسبون للاستشارات المهنية - بريدة القصيم',
         description:
-          'فريق من المحاسبين والمستشارين يعمل باستقلالية ونزاهة، ليبني مع عملائه منظومات مالية أكثر كفاءة وشفافية وموثوقية.',
+          'تعرّف على يسير: مكتب محاسبين قانونيين ومستشارين في بريدة يعمل باستقلالية ونزاهة، ليبني مع المنشآت السعودية منظومات مالية أكثر كفاءة وشفافية وموثوقية.',
         keywords: ['عن يسير', 'مكتب محاسب قانوني في القصيم', 'رؤية يسير', 'قيم يسير', 'معايير المراجعة المهنية'],
       },
       en: {
@@ -63,12 +66,13 @@ export const SEO_PAGES = {
     label: { ar: 'خدماتنا', en: 'Our Services' },
     metadata: {
       ar: {
-        title: 'خدمات المراجعة والمحاسبة والزكاة والضريبة | يسير',
+        title: 'خدمات محاسبية ومراجعة حسابات وزكاة وضريبة في بريدة | يسير',
         description:
-          'من التأسيس المالي ومسك الدفاتر إلى المراجعة والزكاة والضريبة والحوكمة — خدمات متكاملة تمنح منشأتك وضوحًا في الأرقام وثقة في القرار.',
+          'خدمات يسير: تأسيس نظام محاسبي، مسك دفاتر، مراجعة وقوائم مالية معتمدة، الإقرار الزكوي وضريبة القيمة المضافة، التحليل المالي والحوكمة للمنشآت في القصيم والمملكة.',
         keywords: [
           'خدمات محاسبية', 'مراجعة وتدقيق', 'مسك دفاتر', 'تأسيس نظام محاسبي', 'تحليل مالي', 'إشراف محاسبي',
-          'حوكمة الشركات', 'إقرارات الزكاة', 'إقرار ضريبة القيمة المضافة', 'اعتراض زكوي',
+          'حوكمة الشركات', 'إقرارات الزكاة', 'إقرار ضريبة القيمة المضافة', 'اعتراض زكوي', 'قوائم مالية معتمدة',
+          'محاسب خارجي', 'خدمات محاسبية للمؤسسات', 'مكتب خدمات محاسبية بريدة',
         ],
       },
       en: {
@@ -169,24 +173,78 @@ export function localizedHref(href: string, language: SiteLanguage) {
     return paths.ar === decodedPathname || paths.en === decodedPathname || publicPath(paths.en) === decodedPathname
   })
 
-  if (!route) return href
+  if (!route) {
+    // Service pages: /خدماتنا/<slug>, /services/<slug> or /en/services/<slug>
+    const service = servicePages.find((item) =>
+      [servicePath(item, 'ar'), servicePath(item, 'en'), publicPath(servicePath(item, 'en'))].includes(decodedPathname)
+    )
+    if (!service) return href
+    return `${publicPath(servicePath(service, language))}${hash}`
+  }
   const target = SEO_PAGES[route].paths[language]
   return `${language === 'en' ? publicPath(target) : target}${hash}`
 }
 
-/** English pages are served without the /en prefix (middleware rewrites them internally). */
+/**
+ * English inner pages are served without the /en prefix (middleware rewrites them internally).
+ * The English home page keeps its own URL (/en) so search engines can index it separately from
+ * the Arabic home page (/): two languages must never share one URL.
+ */
 export function publicPath(path: string) {
-  if (path === '/en') return '/'
+  if (path === '/en') return '/en'
   return path.startsWith('/en/') ? path.slice(3) : path
+}
+
+/** Absolute public URL of a path (English paths lose their /en prefix, except the English home). */
+export function absoluteUrl(path: string) {
+  return new URL(publicPath(path), SITE_URL).toString()
+}
+
+/** hreflang alternates for a pair of Arabic / English paths. */
+export function languageAlternates(paths: { ar: string; en: string }) {
+  return {
+    'ar-SA': absoluteUrl(paths.ar),
+    ar: absoluteUrl(paths.ar),
+    en: absoluteUrl(paths.en),
+    'x-default': absoluteUrl(paths.ar),
+  }
 }
 
 export function metadataForPage(page: SeoPageKey, language: SiteLanguage): Metadata {
   const entry = SEO_PAGES[page]
-  const canonical = new URL(entry.paths[language], SITE_URL).toString()
   const { title, description, keywords } = entry.metadata[language]
+  return buildMetadata({
+    paths: entry.paths,
+    language,
+    title,
+    description,
+    keywords,
+    ogImageKey: page,
+    ogAlt: `${SITE_NAME[language]} — ${entry.label[language]}`,
+  })
+}
+
+/** Shared metadata builder for every indexable page (main pages and service pages). */
+export function buildMetadata({
+  paths,
+  language,
+  title,
+  description,
+  keywords,
+  ogImageKey,
+  ogAlt,
+}: {
+  paths: { ar: string; en: string }
+  language: SiteLanguage
+  title: string
+  description: string
+  keywords: readonly string[]
+  ogImageKey: SeoPageKey
+  ogAlt: string
+}): Metadata {
+  const canonical = absoluteUrl(paths[language])
   // Bump OG_IMAGE_VERSION whenever the preview images change, so WhatsApp / Facebook / LinkedIn / X refetch them
-  const ogImage = `/og/${page}-${language}.jpg?v=${OG_IMAGE_VERSION}`
-  const ogAlt = `${SITE_NAME[language]} — ${entry.label[language]}`
+  const ogImage = `/og/${ogImageKey}-${language}.jpg?v=${OG_IMAGE_VERSION}`
 
   return {
     // `absolute` so the layout's title template doesn't append the brand a second time
@@ -195,11 +253,7 @@ export function metadataForPage(page: SeoPageKey, language: SiteLanguage): Metad
     keywords: [...keywords],
     alternates: {
       canonical,
-      languages: {
-        'ar-SA': new URL(entry.paths.ar, SITE_URL).toString(),
-        en: new URL(entry.paths.en, SITE_URL).toString(),
-        'x-default': new URL(entry.paths.ar, SITE_URL).toString(),
-      },
+      languages: languageAlternates(paths),
     },
     openGraph: {
       title,

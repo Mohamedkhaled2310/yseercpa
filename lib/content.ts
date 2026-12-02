@@ -111,6 +111,18 @@ export const faqItems = [
     aEn: "While our headquarters is in Al Qassim (Buraydah), we proudly serve businesses across the entire Kingdom, including Riyadh, Jeddah, Dammam, and Madinah, via secure digital cloud collaboration, complemented by on-site field visits whenever required",
   },
   {
+    qAr: "هل تصدرون قوائم مالية معتمدة (ميزانية مدققة) للبنوك والجهات الحكومية؟",
+    qEn: "Do you issue audited financial statements for banks and government entities?",
+    aAr: "نعم، نقدم خدمة المراجعة الخارجية المستقلة ونصدر تقرير المراجع والقوائم المالية المدققة التي تطلبها البنوك وجهات التمويل والمناقصات الحكومية ووزارة التجارة وهيئة الزكاة والضريبة والجمارك، مع الالتزام بالمواعيد النظامية",
+    aEn: "Yes. We perform independent external audits and issue the auditor’s report and audited financial statements required by banks, financing bodies, government tenders, the Ministry of Commerce and ZATCA, on time for statutory deadlines",
+  },
+  {
+    qAr: "هل أحتاج محاسبًا متفرغًا أم يكفي محاسب خارجي لمنشأتي؟",
+    qEn: "Do I need a full-time accountant or is an outsourced accountant enough?",
+    aAr: "أغلب المؤسسات والشركات الصغيرة والمتوسطة يكفيها محاسب خارجي؛ نتولى مسك الدفاتر والقيود والتسويات ورفع الإقرارات بتكلفة أقل من التوظيف، مع فريق متخصص ومراجعة مستمرة بدل الاعتماد على شخص واحد",
+    aEn: "Most small and medium businesses are well served by an outsourced accountant: we handle bookkeeping, entries, reconciliations and returns at a lower cost than hiring, with a specialized team and continuous review instead of relying on one person",
+  },
+  {
     qAr: "كيف يمكننا بدء التعاقد أو الحصول على استشارة وعرض سعر مخصص؟",
     qEn: "How can we get started or request a tailored consultation and quote?",
     aAr: "بكل بساطة يمكنك الضغط على زر 'اطلب عرض سعر' أو التواصل معنا مباشرة عبر الواتساب أو الهاتف (920031899). سيتواصل معك أحد مستشارينا الماليين لفهم حجم ونشاط منشأتك بدقة وتقديم خطة عمل وعرض سعر مخصص يلبي احتياجك خلال يوم عمل واحد",

@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation"
 import React, { useEffect, useState } from "react"
 import { localizedHref, publicPath } from "@/lib/seo"
 import { faqItems, serviceItems } from "@/lib/content"
+import { getServiceByNumber, servicePath } from "@/lib/services"
 import {
   ArrowLeft,
   ArrowRight,
@@ -124,6 +125,12 @@ function navigateToHomeSection(event: React.MouseEvent<HTMLAnchorElement>, href:
 const serviceIcons = [IconFinancialSetup, IconZakatTax, IconBookkeeping, IconAuditAssurance, IconFinancialAnalysis, IconAccountingSupervision, IconGovernance, IconAdminSupport]
 
 export const services = serviceItems.map((service, index) => ({ ...service, icon: serviceIcons[index] }))
+
+/** Arabic path of a service's own page (localizedHref maps it to English) */
+function serviceHref(number: string) {
+  const page = getServiceByNumber(number)
+  return page ? servicePath(page, "ar") : "/خدماتنا"
+}
 
 // Stats strip items
 export const statsData = [
@@ -349,7 +356,11 @@ export function HeroSection() {
         <Image
           src="/brand/hero-finance.webp"
           quality={85}
-          alt=""
+          alt={tx(
+            language,
+            "يسير للاستشارات المهنية - مكتب محاسب قانوني ومراجعة حسابات في بريدة القصيم",
+            "Yseer Professional Consulting - chartered accountants and auditors in Buraydah, Al Qassim"
+          )}
           fill
           priority
           sizes="100vw"
@@ -372,8 +383,8 @@ export function HeroSection() {
           <p className="hero-subtitle">
             {tx(
               language,
-              "نحول بياناتك المالية إلى رؤى تدعم قراراتك من خلال حلول محاسبية واستشارية تمكن أعمالك من النمو",
-              "We transform your financial data into actionable insights that empower your strategic decisions through tailored accounting and advisory solutions"
+              "مكتب محاسبة ومراجعة حسابات واستشارات زكوية وضريبية في بريدة، نحول بياناتك المالية إلى رؤى تدعم قراراتك وتمكّن أعمالك من النمو",
+              "Accounting, audit, Zakat and tax advisory firm in Buraydah. We transform your financial data into actionable insights that empower your decisions and help your business grow"
             )}
           </p>
 
@@ -416,13 +427,17 @@ export function HeroSection() {
 function AnimatedNumber({ value }: { value: string }) {
   const numericPart = parseInt(value.replace(/[^0-9]/g, ""), 10) || 0
   const suffix = value.replace(/[0-9]/g, "")
-  const [count, setCount] = useState(0)
+  // Start from the real value so crawlers (and no-JS visitors) read "200+", not "0+"
+  const [count, setCount] = useState(numericPart)
   const elementRef = React.useRef<HTMLSpanElement>(null)
   const hasAnimated = React.useRef(false)
 
   useEffect(() => {
     const node = elementRef.current
     if (!node) return
+    // Reset for the count-up only if the counter is still below the fold
+    if (node.getBoundingClientRect().top > window.innerHeight) setCount(0)
+    else hasAnimated.current = true
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -470,7 +485,7 @@ export function StatsStrip() {
   const { language } = useLanguage()
 
   return (
-    <section className="stats-strip" aria-label={tx(language, "أرقام وإحصائيات يسير", "Yseer in Numbers")}>
+    <section className="stats-strip" id="stats" aria-label={tx(language, "أرقام وإحصائيات يسير", "Yseer in Numbers")}>
       <div className="container stats-inner">
         {statsData.map((stat) => {
           const Icon = stat.icon
@@ -542,7 +557,7 @@ export function AccreditationStrip() {
   ]
 
   return (
-    <section className="accreditation-strip" aria-label={tx(language, "الاعتمادات والتراخيص المهنية", "Professional Accreditations")}>
+    <section className="accreditation-strip" id="accreditations" aria-label={tx(language, "الاعتمادات والتراخيص المهنية", "Professional Accreditations")}>
       <div className="container">
         <div className="accreditation-header">
           <span className="eyebrow">
@@ -718,7 +733,7 @@ export function BrandPromiseSection() {
   ]
 
   return (
-    <section className="promise-section">
+    <section className="promise-section" id="promise">
       <div className="container">
         <div className="promise-head">
           <h2 className="section-title-clean">{tx(language, "وعدنا", "Our Promise")}</h2>
@@ -750,7 +765,7 @@ export function StandardsSection() {
   const { language } = useLanguage()
 
   return (
-    <section className="standards-section">
+    <section className="standards-section" id="standards">
       <div className="container">
         <h2 className="standards-heading">{tx(language, "معاييرنا", "Our Standards")}</h2>
 
@@ -796,8 +811,16 @@ export function ServicesSection() {
                 <div className="service-icon-box">
                   <Icon size={34} className="service-svg-icon" />
                 </div>
-                <h3 className="service-card-title">{tx(language, service.title, service.titleEn)}</h3>
+                <h3 className="service-card-title">
+                  <Link href={localizedHref(serviceHref(service.number), language)} className="service-card-link">
+                    {tx(language, service.title, service.titleEn)}
+                  </Link>
+                </h3>
                 <p className="service-card-desc">{tx(language, service.description, service.descriptionEn)}</p>
+                <span className="service-card-more" aria-hidden="true">
+                  {tx(language, "اعرف المزيد", "Learn more")}
+                  {isAr ? <ArrowLeft size={15} /> : <ArrowRight size={15} />}
+                </span>
               </article>
             )
           })}
@@ -826,7 +849,7 @@ export function ServiceGrid({ compact = false }: { compact?: boolean }) {
             <h3>{tx(language, service.title, service.titleEn)}</h3>
             <p>{tx(language, service.description, service.descriptionEn)}</p>
             <Link
-              href={localizedHref(`/خدماتنا#service-${service.number}`, language)}
+              href={localizedHref(serviceHref(service.number), language)}
               aria-label={tx(language, `اكتشف خدمة ${service.title}`, `Explore ${service.titleEn}`)}
             >
               {language === "ar" ? <ArrowLeft size={19} /> : <ArrowRight size={19} />}
@@ -843,7 +866,7 @@ export function WhySection() {
   const { language } = useLanguage()
 
   return (
-    <section className="why-yseer-section">
+    <section className="why-yseer-section" id="why-yseer">
       <div className="container why-yseer-box">
         {/* Quote mark on top corner */}
         <div className="quote-mark-icon" aria-hidden="true">
@@ -914,6 +937,7 @@ export function PartnersSection() {
           <div className="partners-marquee-track">
             {[...partners, ...partners, ...partners].map((partner, index) => {
               const label = tx(language, partner.name, partner.nameEn)
+              const logoAlt = tx(language, `شعار ${partner.name} - من عملاء يسير للاستشارات المهنية`, `${partner.nameEn} logo - Yseer Professional Consulting client`)
               return (
                 <div
                   key={`${partner.id}-${index}`}
@@ -922,7 +946,7 @@ export function PartnersSection() {
                 >
                   <Image
                     src={`/partners/partner-${partner.id}.webp`}
-                    alt={index < partners.length ? label : ""}
+                    alt={index < partners.length ? logoAlt : ""}
                     title={label}
                     width={160}
                     height={80}
@@ -1026,11 +1050,19 @@ export function CustomServiceSelect({
 }
 
 // Frequently Asked Questions (FAQ) Section
-export function FaqSection() {
+export function FaqSection({
+  items,
+  title,
+  subtitle,
+}: {
+  items?: readonly { qAr: string; aAr: string; qEn: string; aEn: string }[]
+  title?: string
+  subtitle?: string
+} = {}) {
   const { language } = useLanguage()
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
-  const faqs = faqItems
+  const faqs = items ?? faqItems
 
 
   function toggleItem(index: number) {
@@ -1045,14 +1077,15 @@ export function FaqSection() {
             <i /> {tx(language, "الأسئلة الشائعة", "Frequently Asked Questions")}
           </span>
           <h2 className="section-title-clean">
-            {tx(language, "إجابات واضحة لقرارات واثقة", "Clear Answers for Confident Decisions")}
+            {title ?? tx(language, "إجابات واضحة لقرارات واثقة", "Clear Answers for Confident Decisions")}
           </h2>
           <p className="faq-subtitle-text">
-            {tx(
-              language,
-              "إليك إجابات أبرز الأسئلة المتكررة حول الخدمات المحاسبية والمراجعة والامتثال الزكوي والضريبي في المملكة",
-              "Here are answers to common questions regarding accounting, auditing, and Zakat/tax compliance in Saudi Arabia"
-            )}
+            {subtitle ??
+              tx(
+                language,
+                "إليك إجابات أبرز الأسئلة المتكررة حول الخدمات المحاسبية والمراجعة والامتثال الزكوي والضريبي في المملكة",
+                "Here are answers to common questions regarding accounting, auditing, and Zakat/tax compliance in Saudi Arabia"
+              )}
           </p>
         </div>
 
@@ -1064,24 +1097,33 @@ export function FaqSection() {
                 key={faq.qAr}
                 className={`faq-item-card ${isOpen ? "is-expanded" : ""}`}
               >
-                <button
-                  type="button"
-                  className="faq-question-btn"
-                  onClick={() => toggleItem(idx)}
-                  aria-expanded={isOpen}
+                <h3 className="faq-question-heading">
+                  <button
+                    type="button"
+                    className="faq-question-btn"
+                    onClick={() => toggleItem(idx)}
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-answer-${idx}`}
+                    id={`faq-question-${idx}`}
+                  >
+                    <span className="faq-question-text">
+                      {tx(language, faq.qAr, faq.qEn)}
+                    </span>
+                    <span className={`faq-icon-arrow ${isOpen ? "is-open" : ""}`}>
+                      <ChevronDown size={20} />
+                    </span>
+                  </button>
+                </h3>
+                {/* Always in the HTML (only visually collapsed) so search engines index every answer */}
+                <div
+                  className="faq-answer-content"
+                  id={`faq-answer-${idx}`}
+                  role="region"
+                  aria-labelledby={`faq-question-${idx}`}
+                  hidden={!isOpen}
                 >
-                  <span className="faq-question-text">
-                    {tx(language, faq.qAr, faq.qEn)}
-                  </span>
-                  <span className={`faq-icon-arrow ${isOpen ? "is-open" : ""}`}>
-                    <ChevronDown size={20} />
-                  </span>
-                </button>
-                {isOpen && (
-                  <div className="faq-answer-content">
-                    <p>{tx(language, faq.aAr, faq.aEn)}</p>
-                  </div>
-                )}
+                  <p>{tx(language, faq.aAr, faq.aEn)}</p>
+                </div>
               </div>
             )
           })}
@@ -1582,7 +1624,9 @@ export function PageHero({
   titleAccent,
   description,
   image,
+  imageAlt = "",
   imagePosition = "center",
+  parent,
 }: {
   eyebrow: string
   title: string
@@ -1591,14 +1635,18 @@ export function PageHero({
   description: string
   /** Optional background photo (from the brand guideline set in /public/brand) */
   image?: string
+  /** Descriptive alt text so the photo can be indexed by image search */
+  imageAlt?: string
   imagePosition?: string
+  /** Optional middle breadcrumb level (e.g. Services on a service page) */
+  parent?: { label: string; href: string }
 }) {
   const { language } = useLanguage()
   return (
     <section className={image ? "page-hero page-hero--photo" : "page-hero"}>
       {image && (
         <div className="page-hero-bg" aria-hidden="true">
-          <Image src={image} alt="" fill priority sizes="100vw" quality={85} className="page-hero-bg-img" style={{ objectPosition: imagePosition }} />
+          <Image src={image} alt={imageAlt} fill priority sizes="100vw" quality={85} className="page-hero-bg-img" style={{ objectPosition: imagePosition }} />
           <div className="page-hero-bg-overlay" />
         </div>
       )}
@@ -1623,6 +1671,12 @@ export function PageHero({
           <div className="breadcrumb">
             <Link href={localizedHref("/", language)}>{tx(language, "الرئيسية", "Home")}</Link>
             {language === "ar" ? <ArrowLeft size={14} /> : <ArrowRight size={14} />}
+            {parent && (
+              <>
+                <Link href={parent.href}>{parent.label}</Link>
+                {language === "ar" ? <ArrowLeft size={14} /> : <ArrowRight size={14} />}
+              </>
+            )}
             <span aria-current="page">{eyebrow}</span>
           </div>
         </div>

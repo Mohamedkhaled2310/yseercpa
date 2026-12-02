@@ -4,7 +4,8 @@
  * so the facts that crawlers read always match the facts that visitors see.
  */
 import { faqItems, serviceItems } from '@/lib/content'
-import { SEO_PAGES, SITE_URL, type SeoPageKey, type SiteLanguage } from '@/lib/seo'
+import { absoluteUrl, SEO_PAGES, SITE_URL, type SeoPageKey, type SiteLanguage } from '@/lib/seo'
+import { getServiceByNumber, servicePath, type ServicePage } from '@/lib/services'
 
 /** Business facts — the single source of truth for NAP (name / address / phone) consistency. */
 export const BUSINESS = {
@@ -33,7 +34,8 @@ export const BUSINESS = {
 const ORG_ID = `${SITE_URL}/#organization`
 const WEBSITE_ID = `${SITE_URL}/#website`
 
-const abs = (path: string) => new URL(path, SITE_URL).toString()
+/** Absolute public URL (English paths are served without the /en prefix, except the English home). */
+const abs = (path: string) => absoluteUrl(path)
 
 /** Organization + local business + website. Rendered once per page via the layout. */
 export function organizationGraph(language: SiteLanguage) {
@@ -64,7 +66,13 @@ export function organizationGraph(language: SiteLanguage) {
         },
         areaServed: [
           { '@type': 'City', name: ar ? 'بريدة' : 'Buraydah' },
+          { '@type': 'City', name: ar ? 'عنيزة' : 'Unaizah' },
+          { '@type': 'City', name: ar ? 'الرس' : 'Ar Rass' },
+          { '@type': 'City', name: ar ? 'البكيرية' : 'Al Bukayriyah' },
+          { '@type': 'City', name: ar ? 'المذنب' : 'Al Mithnab' },
           { '@type': 'AdministrativeArea', name: ar ? 'منطقة القصيم' : 'Al Qassim Region' },
+          { '@type': 'City', name: ar ? 'الرياض' : 'Riyadh' },
+          { '@type': 'City', name: ar ? 'حائل' : 'Hail' },
           { '@type': 'Country', name: ar ? 'المملكة العربية السعودية' : 'Saudi Arabia' },
         ],
         openingHoursSpecification: [
@@ -106,6 +114,8 @@ export function organizationGraph(language: SiteLanguage) {
             '@type': 'Offer',
             itemOffered: {
               '@type': 'Service',
+              '@id': serviceId(service.number, language),
+              url: serviceUrl(service.number, language),
               name: ar ? service.title : service.titleEn,
               description: ar ? service.description : service.descriptionEn,
               provider: { '@id': ORG_ID },
@@ -118,7 +128,7 @@ export function organizationGraph(language: SiteLanguage) {
       {
         '@type': 'WebSite',
         '@id': WEBSITE_ID,
-        url: abs('/'),
+        url: abs(ar ? '/' : '/en'),
         name: ar ? BUSINESS.nameAr : BUSINESS.nameEn,
         alternateName: ar ? BUSINESS.nameEn : BUSINESS.nameAr,
         inLanguage: ar ? 'ar-SA' : 'en',
@@ -161,6 +171,21 @@ export function pageGraph(page: SeoPageKey, language: SiteLanguage) {
     })
   }
 
+  // Services page lists every service page (helps Google show them as sitelinks)
+  if (page === 'services' || page === 'home') {
+    graph.push({
+      '@type': 'ItemList',
+      '@id': `${url}#services`,
+      name: language === 'ar' ? 'خدمات يسير للاستشارات المهنية' : 'Yseer Professional Consulting services',
+      itemListElement: serviceItems.map((service, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: language === 'ar' ? service.title : service.titleEn,
+        url: serviceUrl(service.number, language),
+      })),
+    })
+  }
+
   // The FAQ block is rendered on the home page and on the services page.
   if (page === 'home' || page === 'services') {
     graph.push({
@@ -176,6 +201,86 @@ export function pageGraph(page: SeoPageKey, language: SiteLanguage) {
   }
 
   return { '@context': 'https://schema.org', '@graph': graph }
+}
+
+function serviceUrl(number: string, language: SiteLanguage) {
+  const service = getServiceByNumber(number)
+  return service ? abs(servicePath(service, language)) : abs(SEO_PAGES.services.paths[language])
+}
+
+function serviceId(number: string, language: SiteLanguage) {
+  return `${serviceUrl(number, language)}#service`
+}
+
+/** Service + WebPage + 3-level BreadcrumbList + FAQPage for one service page. */
+export function servicePageGraph(service: ServicePage, language: SiteLanguage) {
+  const ar = language === 'ar'
+  const url = abs(servicePath(service, language))
+  const lang = ar ? 'ar-SA' : 'en'
+  const image = abs(service.image)
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${url}#webpage`,
+        url,
+        name: service.title[language],
+        description: service.description[language],
+        inLanguage: lang,
+        isPartOf: { '@id': WEBSITE_ID },
+        about: { '@id': `${url}#service` },
+        breadcrumb: { '@id': `${url}#breadcrumb` },
+        primaryImageOfPage: { '@type': 'ImageObject', url: image, caption: service.imageAlt[language] },
+      },
+      {
+        '@type': 'Service',
+        '@id': `${url}#service`,
+        url,
+        name: service.h1[language],
+        alternateName: ar ? service.h1.en : service.h1.ar,
+        serviceType: service.h1[language],
+        description: service.intro[language],
+        image,
+        provider: { '@id': ORG_ID },
+        areaServed: [
+          { '@type': 'City', name: ar ? 'بريدة' : 'Buraydah' },
+          { '@type': 'AdministrativeArea', name: ar ? 'منطقة القصيم' : 'Al Qassim Region' },
+          { '@type': 'Country', name: ar ? 'المملكة العربية السعودية' : 'Saudi Arabia' },
+        ],
+        audience: { '@type': 'BusinessAudience', audienceType: service.audience[language].join(ar ? '، ' : ', ') },
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: service.h1[language],
+          itemListElement: service.includes[language].map((item) => ({
+            '@type': 'Offer',
+            itemOffered: { '@type': 'Service', name: item },
+          })),
+        },
+        keywords: service.keywords[language].join(', '),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${url}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: ar ? 'الرئيسية' : 'Home', item: abs(SEO_PAGES.home.paths[language]) },
+          { '@type': 'ListItem', position: 2, name: SEO_PAGES.services.label[language], item: abs(SEO_PAGES.services.paths[language]) },
+          { '@type': 'ListItem', position: 3, name: service.h1[language], item: url },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${url}#faq`,
+        inLanguage: lang,
+        mainEntity: service.faqs.map((item) => ({
+          '@type': 'Question',
+          name: ar ? item.qAr : item.qEn,
+          acceptedAnswer: { '@type': 'Answer', text: ar ? item.aAr : item.aEn },
+        })),
+      },
+    ],
+  }
 }
 
 /** Safe JSON for a <script type="application/ld+json"> tag. */

@@ -52,6 +52,7 @@ export function InnerPageContent({ slug }: { slug: string }) {
             "Yseer Professional Consulting is your partner in building a more efficient and reliable financial function"
           )}
           image="/brand/meeting-women.webp"
+          imageAlt={t("فريق يسير للاستشارات المهنية - محاسبون ومستشارون ماليون في بريدة", "Yseer Professional Consulting team - accountants and financial advisors in Buraydah")}
           imagePosition="center 30%"
         />
         <AboutSection />
@@ -75,6 +76,7 @@ export function InnerPageContent({ slug }: { slug: string }) {
             "Clear, practical solutions to build a strong financial foundation and grow with confidence"
           )}
           image="/brand/team-laptops.webp"
+          imageAlt={t("خدمات المراجعة والمحاسبة والزكاة والضريبة من يسير", "Audit, accounting, Zakat and tax services by Yseer")}
           imagePosition="center 45%"
         />
         <ServicesSection />
@@ -108,6 +110,7 @@ export function InnerPageContent({ slug }: { slug: string }) {
             "We believe in professional partnerships built on clarity, commitment and lasting impact"
           )}
           image="/brand/handshake-office.webp"
+          imageAlt={t("شراكة مهنية بين يسير وعملائها من المنشآت السعودية", "A professional partnership between Yseer and Saudi businesses")}
           imagePosition="center 18%"
         />
         <PartnersSection />
@@ -185,6 +188,7 @@ export function InnerPageContent({ slug }: { slug: string }) {
             "We’re looking for ambitious professionals ready to shape the future of accounting and consulting"
           )}
           image="/brand/contract-signing.webp"
+          imageAlt={t("وظائف محاسبة ومراجعة حسابات في بريدة لدى يسير", "Accounting and audit jobs in Buraydah at Yseer")}
           imagePosition="center 60%"
         />
         <section className="inner-section">
@@ -213,13 +217,13 @@ export function InnerPageContent({ slug }: { slug: string }) {
               </div>
               <div className="career-photos">
                 <div className="career-photo career-photo--main">
-                  <Image src="/brand/team-office.jpg" alt={t("فريق يسير في بيئة العمل", "The Yseer team at work")} fill quality={85} sizes="(max-width: 820px) 100vw, 40vw" />
+                  <Image src="/brand/team-office.webp" alt={t("فريق محاسبين يسير في بيئة العمل ببريدة", "The Yseer accounting team at work in Buraydah")} fill quality={85} sizes="(max-width: 820px) 100vw, 40vw" />
                 </div>
                 <div className="career-photo">
-                  <Image src="/brand/meeting-women.jpg" alt={t("اجتماع عمل في يسير", "A working session at Yseer")} fill sizes="(max-width: 820px) 50vw, 20vw" />
+                  <Image src="/brand/meeting-women.webp" alt={t("اجتماع عمل لفريق المراجعة في يسير", "An audit team working session at Yseer")} fill sizes="(max-width: 820px) 50vw, 20vw" />
                 </div>
                 <div className="career-photo">
-                  <Image src="/brand/consultant-desk.jpg" alt={t("مستشار يعمل على مكتبه", "A consultant at his desk")} fill sizes="(max-width: 820px) 50vw, 20vw" />
+                  <Image src="/brand/consultant-desk.webp" alt={t("مستشار مالي من يسير يعمل على مكتبه", "A Yseer financial consultant at work")} fill sizes="(max-width: 820px) 50vw, 20vw" />
                 </div>
               </div>
             </div>
@@ -252,6 +256,7 @@ export function InnerPageContent({ slug }: { slug: string }) {
           "Tell us what your business needs. We’ll help you identify the right next step"
         )}
         image="/brand/office-lounge.webp"
+          imageAlt={t("مكتب يسير للاستشارات المهنية في بريدة - تواصل مع محاسب قانوني", "Yseer Professional Consulting office in Buraydah - contact an accountant")}
           imagePosition="center 60%"
         />
       <ContactSection />

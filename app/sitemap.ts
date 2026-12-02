@@ -1,34 +1,50 @@
 import type { MetadataRoute } from 'next'
-import { SEO_PAGES, SITE_URL, type SeoPageKey } from '@/lib/seo'
+import { absoluteUrl, languageAlternates, SEO_PAGES, type SeoPageKey } from '@/lib/seo'
+import { servicePages, servicePath } from '@/lib/services'
 
 // Bump when page content changes meaningfully (helps crawlers prioritise re-crawling).
-const LAST_MODIFIED = new Date('2026-11-30')
+const LAST_MODIFIED = new Date('2026-12-02')
 
-const PAGE_IMAGES: Partial<Record<SeoPageKey, string[]>> = {
-  home: ['/brand/hero-finance.jpg', '/brand/team-laptops.jpg'],
-  about: ['/brand/meeting-women.jpg'],
-  services: ['/brand/team-laptops.jpg'],
-  partners: ['/brand/handshake-office.jpg'],
-  careers: ['/brand/contract-signing.jpg', '/brand/team-office.jpg'],
-  contact: ['/brand/office-lounge.jpg'],
+const PARTNER_LOGOS = Array.from({ length: 20 }, (_, i) => `/partners/partner-${String(i + 1).padStart(2, '0')}.webp`)
+
+/** Every image a page shows, so Google Images can index all of them. */
+const PAGE_IMAGES: Record<SeoPageKey, string[]> = {
+  home: ['/brand/hero-finance.webp', '/brand/team-laptops.webp', '/brand/yseer-logo-square.png', ...PARTNER_LOGOS],
+  about: ['/brand/meeting-women.webp', '/brand/team-laptops.webp'],
+  services: ['/brand/team-laptops.webp', ...servicePages.map((s) => s.image)],
+  partners: ['/brand/handshake-office.webp', ...PARTNER_LOGOS],
+  careers: ['/brand/contract-signing.webp', '/brand/team-office.webp', '/brand/meeting-women.webp', '/brand/consultant-desk.webp'],
+  contact: ['/brand/office-lounge.webp'],
 }
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return (Object.keys(SEO_PAGES) as SeoPageKey[]).flatMap((page) => {
-    const paths = SEO_PAGES[page].paths
-    const languages = {
-      'ar-SA': new URL(paths.ar, SITE_URL).toString(),
-      en: new URL(paths.en, SITE_URL).toString(),
-      'x-default': new URL(paths.ar, SITE_URL).toString(),
-    }
+const PRIORITY: Record<SeoPageKey, number> = { home: 1, services: 0.9, contact: 0.8, about: 0.7, partners: 0.6, careers: 0.5 }
 
+const unique = (list: string[]) => [...new Set(list)]
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const mainPages = (Object.keys(SEO_PAGES) as SeoPageKey[]).flatMap((page) => {
+    const paths = SEO_PAGES[page].paths
     return (['ar', 'en'] as const).map((language) => ({
-      url: new URL(paths[language], SITE_URL).toString(),
+      url: absoluteUrl(paths[language]),
       lastModified: LAST_MODIFIED,
       changeFrequency: page === 'home' ? ('weekly' as const) : ('monthly' as const),
-      priority: page === 'home' ? 1 : page === 'services' || page === 'contact' ? 0.9 : 0.7,
-      alternates: { languages },
-      images: [`/og/${page}-${language}.jpg`, ...(PAGE_IMAGES[page] ?? [])].map((src) => new URL(src, SITE_URL).toString()),
+      priority: PRIORITY[page],
+      alternates: { languages: languageAlternates(paths) },
+      images: unique([`/og/${page}-${language}.jpg`, ...PAGE_IMAGES[page]]).map(absoluteUrl),
     }))
   })
+
+  const serviceEntries = servicePages.flatMap((service) => {
+    const paths = { ar: servicePath(service, 'ar'), en: servicePath(service, 'en') }
+    return (['ar', 'en'] as const).map((language) => ({
+      url: absoluteUrl(paths[language]),
+      lastModified: LAST_MODIFIED,
+      changeFrequency: 'monthly' as const,
+      priority: 0.85,
+      alternates: { languages: languageAlternates(paths) },
+      images: [absoluteUrl(service.image)],
+    }))
+  })
+
+  return [...mainPages, ...serviceEntries]
 }

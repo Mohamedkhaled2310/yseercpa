@@ -6,9 +6,10 @@ const LANG_COOKIE = 'yseer-lang'
 
 const COOKIE_OPTIONS = { path: '/', maxAge: 31536000, sameSite: 'lax' } as const
 
-// Inner pages have a different URL per language, so the URL itself decides the language:
-// Arabic slugs (/من-نحن) always serve Arabic, English slugs (/about) always serve English.
-// Only "/" is shared and falls back to the cookie / Accept-Language.
+// Every page has its own URL per language, so the URL itself decides the language:
+// Arabic slugs (/من-نحن, /خدماتنا/مسك-الدفاتر) always serve Arabic, English slugs (/about,
+// /services/bookkeeping) always serve English. The English home lives at /en and the Arabic home at /.
+// Visitors who prefer English and land on "/" are sent to /en; crawlers always get the Arabic page.
 const ARABIC_PATHS = new Set<string>()
 const ENGLISH_PATHS = new Set<string>()
 for (const { paths } of Object.values(SEO_PAGES)) {
@@ -24,6 +25,10 @@ function languageFromPath(pathname: string): 'ar' | 'en' | null {
   if (decoded.length > 1 && decoded.endsWith('/')) decoded = decoded.slice(0, -1)
   if (ARABIC_PATHS.has(decoded)) return 'ar'
   if (ENGLISH_PATHS.has(decoded)) return 'en'
+  // Nested pages (service pages) take the language of their parent section
+  const parent = decoded.slice(0, decoded.indexOf('/', 1))
+  if (parent && ARABIC_PATHS.has(parent)) return 'ar'
+  if (parent && ENGLISH_PATHS.has(parent)) return 'en'
   return null
 }
 
@@ -38,7 +43,12 @@ function isRouterRequest(request: NextRequest): boolean {
   return !(headers.get('accept') ?? '').includes('text/html')
 }
 
+const BOT_UA = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|whatsapp|telegram|linkedin|twitter|embedly|preview/i
+
 function detectLanguage(request: NextRequest): 'ar' | 'en' {
+  // Search engines and link-preview bots must always see the canonical Arabic home on "/"
+  if (BOT_UA.test(request.headers.get('user-agent') ?? '')) return 'ar'
+
   const cookieLang = request.cookies.get(LANG_COOKIE)?.value
   if (cookieLang === 'ar' || cookieLang === 'en') {
     return cookieLang
@@ -70,14 +80,37 @@ export function middleware(request: NextRequest) {
     return NextResponse.next()
   }
 
-  // Redirect legacy /en or /en/... URLs to clean URLs without /en
-  if (pathname === '/en' || pathname.startsWith('/en/')) {
-    const cleanPath = pathname === '/en' ? '/' : pathname.slice(3)
+  // The English home page has its own indexable URL
+  if (pathname === '/en' || pathname === '/en/') {
+    if (pathname === '/en/') {
+      const url = request.nextUrl.clone()
+      url.pathname = '/en'
+      return NextResponse.redirect(url, 308)
+    }
+    const response = NextResponse.next()
+    if (!isRouterRequest(request) && request.cookies.get(LANG_COOKIE)?.value !== 'en') {
+      response.cookies.set(LANG_COOKIE, 'en', COOKIE_OPTIONS)
+    }
+    return response
+  }
+
+  // Redirect legacy /en/... URLs to clean URLs without /en (permanent, so search engines move the ranking)
+  if (pathname.startsWith('/en/')) {
     const url = request.nextUrl.clone()
-    url.pathname = cleanPath
-    const response = NextResponse.redirect(url)
+    url.pathname = pathname.slice(3)
+    const response = NextResponse.redirect(url, 308)
     response.cookies.set(LANG_COOKIE, 'en', COOKIE_OPTIONS)
     return response
+  }
+
+  // "/" is the Arabic home. English visitors (cookie / browser language) go to /en.
+  if (pathname === '/') {
+    if (!isRouterRequest(request) && detectLanguage(request) === 'en') {
+      const url = request.nextUrl.clone()
+      url.pathname = '/en'
+      return NextResponse.redirect(url, 307)
+    }
+    return NextResponse.next()
   }
 
   const pathLang = languageFromPath(pathname)
@@ -86,7 +119,7 @@ export function middleware(request: NextRequest) {
   let response: NextResponse
   if (lang === 'en') {
     const url = request.nextUrl.clone()
-    url.pathname = pathname === '/' ? '/en' : `/en${pathname}`
+    url.pathname = `/en${pathname}`
     response = NextResponse.rewrite(url)
   } else {
     response = NextResponse.next()
