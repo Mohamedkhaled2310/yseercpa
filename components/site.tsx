@@ -37,6 +37,8 @@ import {
   X,
 } from "lucide-react"
 import { tx, useLanguage } from "@/components/language-provider"
+import { CareerForm, QuoteForm } from "@/components/forms"
+import { services } from "@/components/service-list"
 import {
   IconFinancialSetup,
   IconZakatTax,
@@ -121,10 +123,7 @@ function navigateToHomeSection(event: React.MouseEvent<HTMLAnchorElement>, href:
   target.scrollIntoView({ behavior: "smooth", block: "start" })
 }
 
-// Services (text lives in lib/content.ts; icons are mapped here by index)
-const serviceIcons = [IconFinancialSetup, IconZakatTax, IconBookkeeping, IconAuditAssurance, IconFinancialAnalysis, IconAccountingSupervision, IconGovernance, IconAdminSupport]
-
-export const services = serviceItems.map((service, index) => ({ ...service, icon: serviceIcons[index] }))
+export { services }
 
 /** Arabic path of a service's own page (localizedHref maps it to English) */
 function serviceHref(number: string) {
@@ -964,91 +963,6 @@ export function PartnersSection() {
   )
 }
 
-// Custom Styled Service Select Dropdown
-export function CustomServiceSelect({
-  value,
-  onChange,
-}: {
-  value: string
-  onChange: (val: string) => void
-}) {
-  const [open, setOpen] = useState(false)
-  const { language } = useLanguage()
-  const dropdownRef = React.useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setOpen(false)
-      }
-    }
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") setOpen(false)
-    }
-    document.addEventListener("mousedown", handleClickOutside)
-    document.addEventListener("keydown", handleKeyDown)
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside)
-      document.removeEventListener("keydown", handleKeyDown)
-    }
-  }, [])
-
-  const currentService = services.find((s) => s.title === value) || services[0]
-  const CurrentIcon = currentService.icon
-
-  return (
-    <div className="custom-select-wrapper" ref={dropdownRef}>
-      <input type="hidden" name="service" value={value} />
-      <button
-        type="button"
-        className={`custom-select-trigger ${open ? "is-open" : ""}`}
-        onClick={() => setOpen(!open)}
-        aria-haspopup="listbox"
-        aria-expanded={open}
-      >
-        <span className="trigger-content">
-          <span className="trigger-icon-box">
-            <CurrentIcon size={18} />
-          </span>
-          <span className="trigger-label">{tx(language, currentService.title, currentService.titleEn)}</span>
-        </span>
-        <ChevronDown size={17} className={`trigger-chevron ${open ? "rotate-180" : ""}`} />
-      </button>
-
-      {open && (
-        <ul className="custom-select-dropdown" role="listbox">
-          {services.map((service) => {
-            const Icon = service.icon
-            const isSelected = service.title === value
-            return (
-              <li
-                key={service.number}
-                role="option"
-                aria-selected={isSelected}
-                className={`custom-select-option ${isSelected ? "is-selected" : ""}`}
-                onClick={() => {
-                  onChange(service.title)
-                  setOpen(false)
-                }}
-              >
-                <div className="option-inner">
-                  <span className="option-icon-box">
-                    <Icon size={18} />
-                  </span>
-                  <span className="option-title">
-                    {tx(language, service.title, service.titleEn)}
-                  </span>
-                </div>
-                {isSelected && <Check size={16} className="option-check text-[#00a899]" />}
-              </li>
-            )
-          })}
-        </ul>
-      )}
-    </div>
-  )
-}
-
 // Frequently Asked Questions (FAQ) Section
 export function FaqSection({
   items,
@@ -1163,37 +1077,6 @@ export function FaqSection({
 // Contact Us Section
 export function ContactSection() {
   const { language } = useLanguage()
-  const isAr = language === "ar"
-  const [selectedService, setSelectedService] = useState("التأسيس المالي")
-  const [formSent, setFormSent] = useState(false)
-  const [formError, setFormError] = useState("")
-
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const form = new FormData(event.currentTarget)
-    const firstName = String(form.get("firstName") || "").trim()
-    const lastName = String(form.get("lastName") || "").trim()
-    const phone = String(form.get("phone") || "").trim()
-    const email = String(form.get("email") || "").trim()
-    const company = String(form.get("company") || "").trim()
-    const service = String(form.get("service") || selectedService || "التأسيس المالي").trim()
-    const details = String(form.get("details") || "").trim()
-
-    if (!firstName || !phone || !details) {
-      setFormError(tx(language, "فضلاً أكمل الحقول الأساسية المطلوبة", "Please fill in the required fields"))
-      return
-    }
-
-    const fullName = `${firstName} ${lastName}`.trim()
-    const subject = encodeURIComponent(`طلب عرض سعر من ${fullName}`)
-    const body = encodeURIComponent(
-      `الاسم: ${fullName}\nالهاتف: ${phone}\nالبريد: ${email || "غير مذكور"}\nالشركة: ${company || "غير مذكور"}\nالخدمة: ${service || "التأسيس المالي"}\n\nالتفاصيل:\n${details}`
-    )
-
-    window.location.href = `mailto:info@yseercpa.sa?subject=${subject}&body=${body}`
-    setFormSent(true)
-    setFormError("")
-  }
 
   return (
     <section className="contact-modern-section" id="contact">
@@ -1203,79 +1086,17 @@ export function ContactSection() {
         <div className="contact-split-grid">
           {/* Quote Form */}
           <div className="contact-form-card">
-            <form onSubmit={handleSubmit} noValidate className="form-clean">
-              <div className="form-two-col">
-                <div className="form-field">
-                  <input
-                    name="firstName"
-                    required
-                    placeholder={tx(language, "الإسم الأول", "First Name")}
-                    autoComplete="given-name"
-                  />
-                </div>
-                <div className="form-field">
-                  <input
-                    name="lastName"
-                    placeholder={tx(language, "اسم العائلة", "Family Name")}
-                    autoComplete="family-name"
-                  />
-                </div>
-              </div>
-
-              <div className="form-two-col">
-                <div className="form-field">
-                  <input
-                    name="phone"
-                    type="tel"
-                    required
-                    placeholder={tx(language, "رقم الهاتف", "Phone Number")}
-                    autoComplete="tel"
-                    dir={isAr ? "rtl" : "ltr"}
-                    className="phone-field-input"
-                  />
-                </div>
-                <div className="form-field">
-                  <input
-                    name="email"
-                    type="email"
-                    placeholder={tx(language, "البريد الإلكتروني", "Email Address")}
-                    autoComplete="email"
-                  />
-                </div>
-              </div>
-
-              <div className="form-two-col">
-                <div className="form-field">
-                  <input
-                    name="company"
-                    placeholder={tx(language, "اسم الشركة", "Company Name")}
-                  />
-                </div>
-                <div className="form-field">
-                  <CustomServiceSelect value={selectedService} onChange={setSelectedService} />
-                </div>
-              </div>
-
-              <div className="form-field">
-                <textarea
-                  name="details"
-                  rows={4}
-                  required
-                  placeholder={tx(language, "تفاصيل الطلب", "Request Details")}
-                />
-              </div>
-
-              {formError && <p className="form-error-alert">{formError}</p>}
-              {formSent && (
-                <p className="form-success-alert">
-                  <Check size={16} /> {tx(language, "تم إعداد رسالتك بنجاح. أرسلها عبر تطبيق البريد", "Message draft ready. Send it via your mail app")}
-                </p>
-              )}
-
-              <button type="submit" className="btn-form-submit">
-                {tx(language, "أرسل الطلب", "Submit Request")}
-              </button>
-            </form>
+            <div className="yf-card-head">
+              <h3>{tx(language, "أرسل طلبك", "Send us your request")}</h3>
+              <p>
+                {tx(
+                  language,
+                  "املأ البيانات التالية وسيتواصل معك أحد مستشارينا خلال يوم عمل واحد",
+                  "Fill in the details below and one of our advisors will contact you within one business day"
+                )}
+              </p>
+            </div>
+            <QuoteForm />
           </div>
 
           {/* Contact Details Column */}
@@ -1495,127 +1316,9 @@ export function SectionHeading({
   )
 }
 
-// Legacy ContactForm helper
+// Contact / careers form used on inner pages (implementation lives in components/forms.tsx)
 export function ContactForm({ hiring = false }: { hiring?: boolean }) {
-  const { language } = useLanguage()
-  const [sent, setSent] = useState(false)
-  const [error, setError] = useState("")
-
-  function submit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const data = new FormData(event.currentTarget)
-    const name = String(data.get("name") || "").trim()
-    const email = String(data.get("email") || "").trim()
-    const details = String(data.get("details") || "").trim()
-    if (!name || !email || !details) {
-      setError(tx(language, "فضلاً أكمل الحقول المطلوبة", "Please complete all required fields"))
-      return
-    }
-    const subject = encodeURIComponent(
-      hiring
-        ? tx(language, `طلب توظيف من ${name}`, `Career application from ${name}`)
-        : tx(language, `طلب استشارة من ${name}`, `Consultation request from ${name}`)
-    )
-    const body = encodeURIComponent(
-      language === "ar"
-        ? `الاسم: ${name}\nالبريد: ${email}\nالهاتف: ${data.get("phone") || "غير مذكور"}\n${hiring ? "المسمى الوظيفي" : `الخدمة: ${data.get("service") || "غير محددة"}`
-        }\n\n${details}`
-        : `Name: ${name}\nEmail: ${email}\nPhone: ${data.get("phone") || "Not provided"}\n${hiring ? "Position" : "Service"
-        }: ${data.get("service") || "Not specified"}\n\n${details}`
-    )
-    window.location.href = `mailto:info@yseercpa.sa?subject=${subject}&body=${body}`
-    setSent(true)
-    setError("")
-  }
-
-  return (
-    <form className="contact-form" onSubmit={submit} noValidate>
-      <div className="form-grid">
-        <label>
-          {tx(language, "الاسم الكامل", "Full name")} <span>*</span>
-          <input name="name" autoComplete="name" required placeholder={tx(language, "اكتب اسمك", "Enter your name")} />
-        </label>
-        <label>
-          {tx(language, "البريد الإلكتروني", "Email address")} <span>*</span>
-          <input name="email" type="email" autoComplete="email" required placeholder="name@company.com" />
-        </label>
-        <label>
-          {tx(language, "رقم الجوال", "Phone number")}
-          <input
-            name="phone"
-            type="tel"
-            autoComplete="tel"
-            placeholder={tx(language, "05xxxxxxxx", "+966 5X XXX XXXX")}
-            dir={language === "ar" ? "rtl" : "ltr"}
-            className="phone-field-input"
-          />
-        </label>
-        {hiring ? (
-          <label>
-            {tx(language, "المسمى الوظيفي", "Position")}
-            <input
-              name="service"
-              placeholder={tx(language, "المسمى الذي تتقدم إليه", "Role you are applying for")}
-            />
-          </label>
-        ) : (
-          <label>
-            {tx(language, "الخدمة المطلوبة", "Service of interest")}
-            <select name="service" defaultValue="">
-              <option value="" disabled>
-                {tx(language, "اختر الخدمة", "Select a service")}
-              </option>
-              {services.map((service) => (
-                <option key={service.number}>{tx(language, service.title, service.titleEn)}</option>
-              ))}
-            </select>
-            <ChevronDown size={17} className="select-chevron" />
-          </label>
-        )}
-      </div>
-      <label>
-        {tx(language, "كيف نقدر نساعدك؟", "How can we help?")} <span>*</span>
-        <textarea
-          name="details"
-          rows={4}
-          required
-          placeholder={
-            hiring
-              ? tx(language, "عرفنا عن خبراتك واهتماماتك...", "Tell us about your experience and interests...")
-              : tx(language, "اكتب نبذة عن احتياجك أو استفسارك...", "Briefly describe your needs or question...")
-          }
-        />
-      </label>
-      <div className="form-bottom">
-        <button className="button button-primary" type="submit">
-          {hiring ? tx(language, "إرسال طلب التقديم", "Submit application") : tx(language, "إرسال طلبك", "Send your request")}
-          {language === "ar" ? <ArrowLeft size={17} /> : <ArrowRight size={17} />}
-        </button>
-        <span>
-          {tx(
-            language,
-            "لن نستخدم بياناتك إلا للتواصل بشأن طلبك",
-            "Your details will only be used to respond to your request"
-          )}
-        </span>
-      </div>
-      {error && (
-        <p className="form-message form-error" role="alert">
-          {error}
-        </p>
-      )}
-      {sent && (
-        <p className="form-message" role="status">
-          <Check size={17} />{" "}
-          {tx(
-            language,
-            "تم تجهيز رسالة بريدك. أرسلها من تطبيق البريد لإكمال الطلب",
-            "Your email draft is ready. Send it from your mail app to complete your request"
-          )}
-        </p>
-      )}
-    </form>
-  )
+  return hiring ? <CareerForm /> : <QuoteForm />
 }
 
 export function PageHero({
