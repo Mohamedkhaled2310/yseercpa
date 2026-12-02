@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Alexandria } from 'next/font/google'
+import Script from 'next/script'
 import type { ReactNode } from 'react'
 import { LanguageProvider } from '@/components/language-provider'
 import { FloatingChat, SiteFooter, SiteHeader } from '@/components/site'
@@ -64,10 +65,10 @@ const themeInitScript = `(function(){try{var s=localStorage.getItem('yseer-theme
 export function RootShell({ language, children }: { language: SiteLanguage; children: ReactNode }) {
   return (
     <html lang={language} dir={language === 'ar' ? 'rtl' : 'ltr'} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-      </head>
       <body className={`${brandFont.variable} antialiased`}>
+        <Script id="yseer-theme-init" strategy="beforeInteractive">
+          {themeInitScript}
+        </Script>
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(organizationGraph(language))} />
         <LanguageProvider initialLanguage={language}>
           <SiteHeader />

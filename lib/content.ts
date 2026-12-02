@@ -37,9 +37,9 @@ export const serviceItems = [
     title: "المراجعة والتدقيق",
     titleEn: "Audit & Assurance",
     description:
-      "التدقيق والمراجعة لمهام مالية لفترة سابقة وإصدار تقرير محاسبي مفصل لتحليل البيانات واتخاذ القرارات",
+      "تقديم خدمات المراجعة الخارجية للتحقق من سلامة البيانات المالية ودقة عرضها، من خلال فحص السجلات والمعاملات وإصدار تقرير مستقل يعزز الثقة في القوائم المالية",
     descriptionEn:
-      "Auditing and reviewing financial tasks for past periods, issuing detailed accounting reports to analyze data and guide decisions",
+      "Providing independent external audit services to verify the integrity and accuracy of financial statements by examining records and transactions and issuing an independent audit report",
   },
   {
     number: "05",
@@ -73,7 +73,7 @@ export const serviceItems = [
     title: "الدعم الإداري",
     titleEn: "Administrative Support",
     description:
-      "تقدم خدمات الحوكمة لبناء أنظمة داخلية فعالة تضمن الشفافية، وضبط الصلاحيات، وتقليل المخاطر التشغيلية. نساعدك في تصميم السياسات والإجراءات الهيكل التنظيمي، وضوابط الامتثال لتأسيس كيان منظم ومستدام",
+      "تنظيم المهام والعمليات الإدارية وبناء إجراءات عمل واضحة تدعم كفاءة الفريق، وتساهم في استقرار الأداء المؤسسي ونمو الأعمال بشكل مستدام",
     descriptionEn:
       "Streamlining administrative functions and building clear operational procedures that support business growth, team productivity, and sustainable organization",
   },
