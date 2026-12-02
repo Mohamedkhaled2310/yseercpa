@@ -51,12 +51,6 @@ import {
   IconStatsVisits,
   IconStatsDecisions,
   IconStatsDevelopment,
-  LogoLamshNorah,
-  LogoAlTabtabaei,
-  LogoAfaq,
-  LogoAlRoaya,
-  LogoTamkeen,
-  LogoAlSarh,
   OfficialWhatsAppIcon,
 } from "@/components/icons"
 
@@ -875,12 +869,26 @@ export function PartnersSection() {
   const { language } = useLanguage()
 
   const partners = [
-    { id: 1, name: "LAMSH NORAH", component: LogoLamshNorah },
-    { id: 2, name: "أولاد عبد الجليل يوسف الطبطبائي", component: LogoAlTabtabaei },
-    { id: 3, name: "شركة آفاق المالية", component: LogoAfaq },
-    { id: 4, name: "مجموعة الرؤية للاستثمار", component: LogoAlRoaya },
-    { id: 5, name: "شركة تمكين القابضة", component: LogoTamkeen },
-    { id: 6, name: "مؤسسة الصرح للتجارة", component: LogoAlSarh },
+    { id: "01", name: "آبار حائل", nameEn: "Abar Hail" },
+    { id: "02", name: "معهد مختص العالي للتدريب", nameEn: "Mukhtas Training Institute" },
+    { id: "03", name: "جمعية تحصيل المعرفة", nameEn: "Tahseel Al-Maerifa Association" },
+    { id: "04", name: "لدنك", nameEn: "Ldonk" },
+    { id: "05", name: "روبيكا", nameEn: "Robica" },
+    { id: "06", name: "جومو", nameEn: "Jomo" },
+    { id: "07", name: "شدو للتسويق", nameEn: "Shadow Marketing Agency" },
+    { id: "08", name: "جادة", nameEn: "Jada" },
+    { id: "09", name: "آبي", nameEn: "Appy" },
+    { id: "10", name: "لابيوما", nameEn: "Lapiuma" },
+    { id: "11", name: "لمش نورة", nameEn: "Lamsh Norah" },
+    { id: "12", name: "أبناء عبدالعزيز محمد المهيلب", nameEn: "Abdulaziz Muhammad Al-Muhailib Sons" },
+    { id: "13", name: "أحلام الجزيرة للمقاولات والصيانة", nameEn: "Ahlam Al-Jazeera Contracting" },
+    { id: "14", name: "كود للقهوة المختصة", nameEn: "CUD Specialty Coffee" },
+    { id: "15", name: "شاهي أبو حاتم", nameEn: "Abu Hatem" },
+    { id: "16", name: "فريش اب", nameEn: "Fresh Up" },
+    { id: "17", name: "إتريا", nameEn: "Itria" },
+    { id: "18", name: "فندر للتسويق", nameEn: "Fandr Marketing" },
+    { id: "19", name: "EK", nameEn: "EK" },
+    { id: "20", name: "مجموعة الوهيبي", nameEn: "Al-Wuhaibi Group" },
   ]
 
   return (
@@ -905,10 +913,23 @@ export function PartnersSection() {
           <div className="partners-marquee-fade-right" aria-hidden="true" />
           <div className="partners-marquee-track">
             {[...partners, ...partners, ...partners].map((partner, index) => {
-              const Comp = partner.component
+              const label = tx(language, partner.name, partner.nameEn)
               return (
-                <div key={`${partner.id}-${index}`} className="partner-marquee-card">
-                  <Comp language={language} />
+                <div
+                  key={`${partner.id}-${index}`}
+                  className="partner-marquee-card"
+                  aria-hidden={index >= partners.length ? true : undefined}
+                >
+                  <Image
+                    src={`/partners/partner-${partner.id}.webp`}
+                    alt={index < partners.length ? label : ""}
+                    title={label}
+                    width={160}
+                    height={80}
+                    className="partner-marquee-logo"
+                    loading="lazy"
+                    draggable={false}
+                  />
                 </div>
               )
             })}

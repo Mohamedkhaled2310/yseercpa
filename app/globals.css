@@ -203,7 +203,6 @@ body {
 
 .site-header,
 .services-section,
-.partners-section,
 .career-section,
 .vision-section,
 .service-card,
@@ -671,14 +670,12 @@ a {
 }
 
 .services-section,
-.partners-section,
 .career-section,
 .vision-section {
   background: #f2f7f6;
 }
 
-.section-top,
-.partners-head {
+.section-top {
   display: flex;
   align-items: end;
   justify-content: space-between;
@@ -939,47 +936,6 @@ a {
 
 .why-points svg {
   color: #78946f;
-}
-
-.partners-section {
-  padding: 100px 0 93px;
-  background: #f2f7f6;
-}
-
-.partners-head {
-  margin-bottom: 43px;
-}
-
-.partners-head .text-link {
-  margin-bottom: 8px;
-}
-
-.partner-wordmarks {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  align-items: center;
-  gap: 20px;
-  padding: 28px 0;
-  border-top: 1px solid #daddd3;
-  border-bottom: 1px solid #daddd3;
-}
-
-.partner-wordmarks span {
-  color: #829087;
-  font-size: 17px;
-  font-weight: 700;
-  text-align: center;
-}
-
-.partner-wordmarks span:nth-child(even) {
-  color: #536d5c;
-}
-
-.partners-note {
-  margin: 13px 0 0;
-  color: #929b92;
-  font-size: 10px;
-  text-align: center;
 }
 
 .contact-section {
@@ -1536,25 +1492,6 @@ a {
   line-height: 1.9;
 }
 
-.partners-placeholder {
-  margin-top: 55px;
-  padding: 44px;
-  border: 1px dashed #cbd5c9;
-  border-radius: 8px;
-  text-align: center;
-}
-
-.partners-placeholder h3 {
-  margin: 13px 0 6px;
-  font-size: 22px;
-}
-
-.partners-placeholder p {
-  margin: 0;
-  color: #7c8980;
-  font-size: 12px;
-}
-
 .career-grid {
   grid-template-columns: .86fr 1.14fr;
   align-items: start;
@@ -1680,7 +1617,6 @@ body {
 
 .site-header,
 .services-section,
-.partners-section,
 .career-section,
 .vision-section,
 .service-card,
@@ -2148,14 +2084,12 @@ a {
 }
 
 .services-section,
-.partners-section,
 .career-section,
 .vision-section {
   background: #f2f7f6;
 }
 
-.section-top,
-.partners-head {
+.section-top {
   display: flex;
   align-items: end;
   justify-content: space-between;
@@ -2416,47 +2350,6 @@ a {
 
 .why-points svg {
   color: #78946f;
-}
-
-.partners-section {
-  padding: 100px 0 93px;
-  background: #f2f7f6;
-}
-
-.partners-head {
-  margin-bottom: 43px;
-}
-
-.partners-head .text-link {
-  margin-bottom: 8px;
-}
-
-.partner-wordmarks {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  align-items: center;
-  gap: 20px;
-  padding: 28px 0;
-  border-top: 1px solid #daddd3;
-  border-bottom: 1px solid #daddd3;
-}
-
-.partner-wordmarks span {
-  color: #829087;
-  font-size: 17px;
-  font-weight: 700;
-  text-align: center;
-}
-
-.partner-wordmarks span:nth-child(even) {
-  color: #536d5c;
-}
-
-.partners-note {
-  margin: 13px 0 0;
-  color: #929b92;
-  font-size: 10px;
-  text-align: center;
 }
 
 .contact-section {
@@ -3013,25 +2906,6 @@ a {
   line-height: 1.9;
 }
 
-.partners-placeholder {
-  margin-top: 55px;
-  padding: 44px;
-  border: 1px dashed #cbd5c9;
-  border-radius: 8px;
-  text-align: center;
-}
-
-.partners-placeholder h3 {
-  margin: 13px 0 6px;
-  font-size: 22px;
-}
-
-.partners-placeholder p {
-  margin: 0;
-  color: #7c8980;
-  font-size: 12px;
-}
-
 .career-grid {
   grid-template-columns: .86fr 1.14fr;
   align-items: start;
@@ -3417,13 +3291,11 @@ a {
   .services-section,
   .values-section,
   .why-section,
-  .partners-section,
   .contact-section {
     padding: 76px 0;
   }
 
-  .section-top,
-  .partners-head {
+  .section-top {
     align-items: flex-start;
     flex-direction: column;
     gap: 18px;
@@ -3477,15 +3349,6 @@ a {
   }
 
   .why-copy>p {
-    font-size: 14px;
-  }
-
-  .partner-wordmarks {
-    grid-template-columns: repeat(2, 1fr);
-    row-gap: 23px;
-  }
-
-  .partner-wordmarks span {
     font-size: 14px;
   }
 
@@ -3634,11 +3497,6 @@ a {
     padding: 22px;
   }
 
-  .partners-placeholder {
-    margin-top: 35px;
-    padding: 30px 16px;
-  }
-
   .contact-page-grid {
     gap: 34px;
   }
@@ -3754,7 +3612,6 @@ a {
   .services-section,
   .values-section,
   .why-section,
-  .partners-section,
   .career-section,
   .contact-section,
   .inner-section,
@@ -4278,7 +4135,6 @@ a {
   }
 
   .services-section,
-  .partners-section,
   .career-section,
   .vision-section {
     background: #101e1c;
@@ -4352,21 +4208,8 @@ a {
     color: #06221f;
   }
 
-  .art-label,
-  .partner-wordmarks span {
+  .art-label {
     color: #9bc9c2;
-  }
-
-  .partner-wordmarks {
-    border-color: #29413d;
-  }
-
-  .partner-wordmarks span:nth-child(even) {
-    color: #6fcfc2;
-  }
-
-  .partners-note {
-    color: #8aa7a1;
   }
 
   .contact-form-wrap {
@@ -5600,7 +5443,7 @@ html[dir="ltr"] .btn-teal-primary:hover .btn-icon-shift {
   align-items: center;
   gap: 24px;
   width: max-content;
-  animation: partnersMarqueeScroll 28s linear infinite;
+  animation: partnersMarqueeScroll 80s linear infinite;
   will-change: transform;
 }
 
@@ -5653,7 +5496,27 @@ html[dir="ltr"] .btn-teal-primary:hover .btn-icon-shift {
   box-shadow: 0 10px 25px rgba(0, 192, 174, 0.2);
 }
 
+.partner-marquee-logo {
+  display: block;
+  width: auto;
+  height: 72px;
+  max-width: 150px;
+  object-fit: contain;
+  user-select: none;
+  transition: transform 0.3s ease;
+}
+
+:root[data-theme="dark"] .partner-marquee-logo {
+  filter: brightness(0) invert(1);
+  opacity: 0.88;
+}
+
 @media (max-width: 768px) {
+  .partner-marquee-logo {
+    height: 56px;
+    max-width: 120px;
+  }
+
   .partners-carousel-section {
     padding: 60px 0 70px;
   }
@@ -6907,36 +6770,6 @@ html[dir="ltr"] .btn-teal-primary:hover .btn-icon-shift {
 [data-theme="dark"] .hero-title-second-line,
 .dark .hero-title-second-line {
   color: #e5f1ef !important;
-}
-
-/* 2. Partner Marquee Logo & Label High Contrast in Dark Mode */
-.partner-marquee-card svg {
-  color: #023632;
-  transition: color 0.2s ease;
-}
-
-:root[data-theme="dark"] .partner-marquee-card svg,
-[data-theme="dark"] .partner-marquee-card svg,
-.dark .partner-marquee-card svg {
-  color: #00c0ae !important;
-  stroke: #00c0ae;
-}
-
-.partner-logo-label {
-  color: #183b39;
-  font-weight: 600;
-  font-size: 11.5px;
-  line-height: 1.25;
-  margin-top: 6px;
-  max-width: 150px;
-  text-align: center;
-  transition: color 0.2s ease;
-}
-
-:root[data-theme="dark"] .partner-logo-label,
-[data-theme="dark"] .partner-logo-label,
-.dark .partner-logo-label {
-  color: #ffffff !important;
 }
 
 /* 3. Form Input Text Alignment (Right-aligned in RTL, Left-aligned in LTR) */
