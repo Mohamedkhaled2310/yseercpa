@@ -1,8 +1,7 @@
 import { DEFAULT_COUNTRY, isValidNationalNumber } from '@/lib/phone'
 
 /**
- * Validation shared by the contact / careers forms (client) and /api/contact (server),
- * so both sides always apply exactly the same rules and messages.
+ * Validation shared by the quote and careers forms, so both apply the same rules and messages.
  */
 
 export type FormKind = 'quote' | 'career'

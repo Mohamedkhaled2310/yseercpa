@@ -5,7 +5,8 @@ import { AlertCircle, ArrowLeft, ArrowRight, Check, ChevronDown, Clock3, FileTex
 import { tx, useLanguage } from "@/components/language-provider"
 import { services } from "@/components/service-list"
 import { CITIES, CV_ACCEPT, EXPERIENCE, LIMITS, validateCv, validateForm, type FieldErrors, type FormKind } from "@/lib/form-validation"
-import { COUNTRIES, countryByIso, DEFAULT_COUNTRY, flagEmoji, nationalDigits, parseInternational, phonePlaceholder, PREFERRED } from "@/lib/phone"
+import { COUNTRIES, countryByIso, DEFAULT_COUNTRY, flagEmoji, nationalDigits, parseInternational, phonePlaceholder, PREFERRED, toE164 } from "@/lib/phone"
+import { EmailJSError, referenceNumber, sendEmail } from "@/lib/emailjs"
 
 type Status = "idle" | "sending" | "success" | "error"
 
@@ -67,42 +68,43 @@ function useContactForm(kind: FormKind, initial: Record<string, string>) {
 
     setStatus("sending")
     const website = (formRef.current?.elements.namedItem("website") as HTMLInputElement | null)?.value ?? ""
+    const ref = referenceNumber()
+    // Honeypot: real visitors never see or fill this field. Pretend success so bots learn nothing.
+    if (website.trim()) {
+      setReference(ref)
+      setStatus("success")
+      return
+    }
+
+    const trimmed = Object.fromEntries(Object.entries(values).map(([key, value]) => [key, value.trim()]))
+    const params: Record<string, string> = {
+      reference: ref,
+      name: kind === "quote" ? `${trimmed.firstName} ${trimmed.lastName}`.trim() : trimmed.name,
+      phone: toE164(trimmed.phoneCountry || DEFAULT_COUNTRY, trimmed.phone),
+      email: trimmed.email,
+      details: trimmed.details,
+      language: language === "ar" ? "العربية" : "English",
+      ...(kind === "quote"
+        ? { company: trimmed.company, service: trimmed.service }
+        : { city: trimmed.city, position: trimmed.position, experience: trimmed.experience, cv_name: cv ? `مرفقة: ${cv.name}` : "لم تُرفق" }),
+    }
+
     try {
-      let res: Response
-      if (kind === "career") {
-        // Job applications carry the CV file, so they go as multipart form data
-        const body = new FormData()
-        for (const [key, value] of Object.entries({ kind, language, website, ...values })) body.append(key, value)
-        if (cv) body.append("cv", cv, cv.name)
-        res = await fetch("/api/contact", { method: "POST", body })
-      } else {
-        res = await fetch("/api/contact", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ kind, language, website, ...values }),
-        })
-      }
-      const data = await res.json().catch(() => ({}))
-      if (res.ok && data.ok) {
-        setReference(data.reference ?? "")
-        setStatus("success")
-        return
-      }
-      if (data.error === "validation" && data.fields) {
-        setErrors(data.fields)
-        setStatus("idle")
-        return
-      }
+      // Job applications carry the CV, which reaches the template's "cv" variable attachment
+      await sendEmail(kind, params, kind === "career" && cv ? { cv } : {})
+      setReference(ref)
+      setStatus("success")
+    } catch (error) {
+      const status = error instanceof EmailJSError ? error.status : 0
       setServerError(
-        res.status === 413
-          ? tx(language, "حجم الملف المرفق كبير جدًا، ارفع ملفًا أصغر من 4 ميجابايت", "The attached file is too large, upload a file under 4 MB")
-          : data.error === "rate_limited"
+        status === 413
+          ? tx(language, "حجم الملف المرفق كبير جدًا، ارفع ملفًا أصغر", "The attached file is too large, upload a smaller file")
+          : status === 429
           ? tx(language, "تم إرسال عدة طلبات خلال وقت قصير، فضلاً حاول مرة أخرى بعد دقائق", "Too many requests in a short time. Please try again in a few minutes")
-          : tx(language, "تعذّر إرسال طلبك حاليًا بسبب خلل تقني", "We couldn’t send your request due to a technical issue")
+          : status
+          ? tx(language, "تعذّر إرسال طلبك حاليًا بسبب خلل تقني", "We couldn’t send your request due to a technical issue")
+          : tx(language, "تعذّر الاتصال، تأكد من اتصالك بالإنترنت وحاول مرة أخرى", "Connection failed. Check your internet connection and try again")
       )
-      setStatus("error")
-    } catch {
-      setServerError(tx(language, "تعذّر الاتصال، تأكد من اتصالك بالإنترنت وحاول مرة أخرى", "Connection failed. Check your internet connection and try again"))
       setStatus("error")
     }
   }

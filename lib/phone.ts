@@ -1,6 +1,6 @@
 /**
  * International phone numbers: country dial codes + per-country length rules.
- * Shared by the phone field (client) and /api/contact (server).
+ * Used by the phone field and the EmailJS payload.
  * Country names come from Intl.DisplayNames, so no translations are stored here.
  */
 
