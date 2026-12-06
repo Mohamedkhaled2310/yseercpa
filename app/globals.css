@@ -6908,6 +6908,34 @@ html[lang="en"] .form-field input {
   color: #7fe0d4 !important;
 }
 
+/* Local SEO line inside the hero H1 — small kicker above the brand headline */
+.hero-title-local {
+  display: block;
+  margin-bottom: 12px;
+  font-size: clamp(15px, 1.45vw, 20px);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: #0b6b62;
+}
+
+.hero-modern .hero-title-local,
+[data-theme="dark"] .hero-modern .hero-title-local {
+  color: rgba(255, 255, 255, .88);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, .35);
+}
+
+[data-theme="dark"] .hero-title-local {
+  color: #a1d9d1;
+}
+
+@media (max-width: 640px) {
+  .hero-title-local {
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+}
+
 .hero-modern .hero-subtitle,
 .hero-modern .hero-badges-row,
 [data-theme="dark"] .hero-modern .hero-subtitle,

@@ -373,6 +373,10 @@ export function HeroSection() {
             {tx(language, "يسير.. ييسّرها من أولها", "Yseer… Making it easy from the start")}
           </span>
           <h1 className="hero-title-main">
+            {/* Local keyword line: tells search engines and visitors what we do and where, inside the brand headline */}
+            <span className="hero-title-local">
+              {tx(language, "محاسب قانوني ومراجع حسابات في بريدة", "Chartered Accountants & Auditors in Buraydah")}
+            </span>{" "}
             {tx(language, "نجاح أعمالك", "Your Business Success")}{" "}
             <span className="hero-title-second-line block">
               {tx(language, "يبدأ من وضوح أرقامك", "Starts With Clear Numbers")}
