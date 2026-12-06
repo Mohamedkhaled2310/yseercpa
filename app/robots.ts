@@ -11,7 +11,8 @@ const AI_CRAWLERS = [
   'PerplexityBot', 'Perplexity-User',
   'Google-Extended', 'GoogleOther',
   'Applebot', 'Applebot-Extended',
-  'Bingbot', 'DuckAssistBot', 'CCBot', 'Meta-ExternalAgent',
+  'Bingbot', 'DuckAssistBot', 'CCBot', 'Meta-ExternalAgent', 'Meta-ExternalFetcher',
+  'Amazonbot', 'YouBot', 'MistralAI-User', 'cohere-ai',
 ]
 
 export default function robots(): MetadataRoute.Robots {

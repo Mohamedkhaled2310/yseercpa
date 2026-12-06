@@ -43,7 +43,7 @@ function isRouterRequest(request: NextRequest): boolean {
   return !(headers.get('accept') ?? '').includes('text/html')
 }
 
-const BOT_UA = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|whatsapp|telegram|linkedin|twitter|embedly|preview/i
+const BOT_UA = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|whatsapp|telegram|linkedin|twitter|embedly|preview|-user|chatgpt|claude|perplexity|anthropic|openai|google-extended|googleother|duckassist|cohere|mistral|amazonbot|youbot/i
 
 function detectLanguage(request: NextRequest): 'ar' | 'en' {
   // Search engines and link-preview bots must always see the canonical Arabic home on "/"

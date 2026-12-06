@@ -22,6 +22,8 @@ export const BUSINESS = {
   regionAr: 'القصيم',
   regionEn: 'Al Qassim',
   country: 'SA',
+  geo: { latitude: 26.3260, longitude: 43.9750 },
+  mapUrl: 'https://www.google.com/maps/search/?api=1&query=Buraydah%2C+Al+Qassim%2C+Saudi+Arabia',
   logo: `${SITE_URL}/brand/yseer-logo-square.png`,
   image: `${SITE_URL}/og/home-ar.jpg`,
   sameAs: [
@@ -64,6 +66,10 @@ export function organizationGraph(language: SiteLanguage) {
           addressRegion: ar ? BUSINESS.regionAr : BUSINESS.regionEn,
           addressCountry: BUSINESS.country,
         },
+        // City-level coordinates (Buraydah). Replace with the office's exact pin once the Google Business Profile is live.
+        geo: { '@type': 'GeoCoordinates', latitude: BUSINESS.geo.latitude, longitude: BUSINESS.geo.longitude },
+        hasMap: BUSINESS.mapUrl,
+        priceRange: '$$',
         areaServed: [
           { '@type': 'City', name: ar ? 'بريدة' : 'Buraydah' },
           { '@type': 'City', name: ar ? 'عنيزة' : 'Unaizah' },

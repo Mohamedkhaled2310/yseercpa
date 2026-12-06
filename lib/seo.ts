@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { servicePages, servicePath } from '@/lib/services'
 
-export const SITE_URL = 'https://yseercpa.sa'
+export const SITE_URL = 'https://www.yseercpa.sa'
 
 export const SITE_NAME = {
   ar: 'يسير للاستشارات المهنية',
@@ -34,7 +34,7 @@ export const SEO_PAGES = {
       en: {
         title: 'Chartered Accountants & Auditors in Buraydah, KSA | Yseer',
         description:
-          'Your trusted partner in audit, accounting, Zakat and tax advisory. We give Saudi businesses clarity in their numbers and confidence in every decision.',
+          'Chartered accountants in Buraydah, Al Qassim: audit & certified financial statements, bookkeeping, Zakat, VAT and ZATCA e-invoicing. Request a quote.',
         keywords: [
           'accountant Buraydah', 'audit firm Al Qassim', 'chartered accountant Saudi Arabia', 'CPA Buraydah',
           'bookkeeping services Saudi Arabia', 'Zakat and tax advisory', 'VAT consultant KSA', 'ZATCA e-invoicing',

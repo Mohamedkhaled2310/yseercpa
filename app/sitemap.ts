@@ -3,7 +3,7 @@ import { absoluteUrl, languageAlternates, SEO_PAGES, type SeoPageKey } from '@/l
 import { servicePages, servicePath } from '@/lib/services'
 
 // Bump when page content changes meaningfully (helps crawlers prioritise re-crawling).
-const LAST_MODIFIED = new Date('2026-12-02')
+const LAST_MODIFIED = new Date('2026-12-06')
 
 const PARTNER_LOGOS = Array.from({ length: 20 }, (_, i) => `/partners/partner-${String(i + 1).padStart(2, '0')}.webp`)
 
